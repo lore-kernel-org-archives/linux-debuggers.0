@@ -1,107 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.74
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796087838;
-	b=CyacafCGPvVXQeOAffUULiCTCg808+tmz7MB/kFlLrjttyFIgQ+FJQEiss6u1jklOS/N
-	 gk7Tcutpq/tkAdmLKm7S+wKQf/pKSaghfEk42XBbzZSF+QOxES6+h65azqgSsbkJxSAj5
-	 DxzJNvz9EeoQhbZHbIubEf64LfvZ3KdnjGZP5if3zSUsLCvaBEFRjpZdQu8uHvCtybJr9
-	 cavFzA9NwLCLxIlUJuiJ2zGXS1eSrG0cXGJ/CxtB89druteJsOoykwVFLtf2liVNnYdPa
-	 WicO0ow8SUIeVoF/mamRw0DunvQPPubpBFsarF3ZOnWx8C2UtVhWpCSTDEek4ClrUsg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796087838;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-	b=FvcBQdnXRaTxbayzycJ4c05F+/+eDKbuCgJ5cT8k3jLPd9M3GgG7zfvNJB+LQER1Gu//
-	 kA8Crbly6yNgIGY3jMiMMPlQ9JuMe6V9/nvgexkdxK/TKm0kHMTqwRaFF3Q5Z1feJSx33
-	 By5jjXgbc7pTD8cSj0wXfSNH7vhpQAZdLCSA2ki0bohzxg/i1nlLDtA72HZzIg7Zv9h4N
-	 hyV+sKHh2bs4PdbRZc9/U1T7k2Jpos63S9dHnNe7kW25PwQnmTEjJ3LHgT0IizJ9RycA/
-	 h2RKoR2azVhdYuAaipf1u2u50F3E7/zGpP5amiZU16n5JZrMM++IzuoE52+Vy/GxYXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QN1etWn6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.74
-Received: from mail-oa2-f10.google.com (mail-oa2-f10.google.com [74.125.231.74])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796118636;
+	b=uskCvVljycs++HYgDs9Wi0oDf8g+waxBSa7yzisGPDBGFy3rPiwqU9400149l9CEuibP
+	 1FBBfU0ssD+SEcfd/BcMJ6PEckx/XN3sxJsmUmI7h/NMmIQh8+mZnOt9wvel3KytCHzDd
+	 TJw2/cnNMJ7JMNYGAHOmJEAWFkPMXDAEzc6gaYTrv8POnyRQRSHJbk5qsZiLgqU9usme/
+	 tyrUqS8fIpPsofxpGpTLoCmvqq2boDK8GnG/G6ZY/dbZ2+OMiBj74GwGCZJJIiQxWNFwX
+	 wMqibt4iV409FMs2Uy5XutF7vmTMJmQqTNoDFbqKwQ1w0XjpxYUQcdoJGv84+5wO6oQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796118636;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-TM-AS-GCONF:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=XbP6DHMe6PdhBeDe8tIwFoGt5wkk7VQoI+w72CuMNi4=;
+	b=X57LTBgmuUS+lNqmVXBzuwM0DFsxieajXHxK0gOfQ4sQ15G3RT44d+h9W79czQM4qG4n
+	 YlpXSYwSe8BepmG+K8OwC2a3/mnb0WL3MMfVJuU0sP4KeS5/hx/yZOcQHzTXQc0QHPwzI
+	 s9BN23gh9wJZDuCVJIq3YgEaJzZXtW3Pw30M3z+fz5w8tJZeRTw68RJNtl8dcqAVNDYUr
+	 Q99h1SiR+FsgM2XjaXc98CFAzwd1lPxNk0D1zgk9TiQFRxPqG4eZO0eHoM68vR+CQZFTa
+	 CA9kFf6OKVUFWKHSJIVAuEeezxvPqFcNo490yErbdZQSNqTCqmVDdlvSGyLzZ0pt4cg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PfXv8goY;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F202606A31A
-	for <linux-debuggers@vger.kernel.org>; Tue,  1 Dec 2026 01:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F202606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69D9A606A339;
+	Tue,  1 Dec 2026 09:50:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69D9A606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QN1etWn6
-Received: by mail-oa2-f10.google.com with SMTP id 586e51a60fabf-4ae5a7c2df9so8396397fac.1
-        for <linux-debuggers@vger.kernel.org>; Mon, 30 Nov 2026 17:17:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796087836; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pSPZZ6EuzG7dpiZCO283zmObJqYy1kM3rjXjprrHidfUCwS6kulHHixMH8Upb8SOwR
-         5tDiN40XjI9Saxs4Yj9jlLuUKXA/y6o7H5NctT2PS01nYcZxO/elGDGYVE+UjYD45OhB
-         mo5SThU0UXiPcQDrLbuFEciCaXCHzKYkSNmIK/eCQtCWr6cX2FuV0csTXns6PJgKS7yt
-         urnAX5XU65UGa51NJeJBwW1pf0bWv7s04kATyFGh8nqLD7LoUhLZL2Y0Oi3s5T8b9Xpx
-         vvlL19o0KnzIpvntgVDzHSx3Hog4p1LgWWeGX7SB/rIPdIRmcQhtL2pb6lRSF6unyQGS
-         arFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:references
-         :in-reply-to:dkim-signature;
-        bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-        fh=a9GSH5lQ/N8rYN/VqC46I/bihfVVzbxnyZe5g0qlL2s=;
-        b=cWtOURxORab4e4dSXUEIGmarxioOsBaRYPN18ChRFu4nVdsfNlcQbsGFEiPMgRrPnq
-         mWb6AOt35wZYpm8rJz6hG/qkv/ihleFxx7OOxkTesSWve95peXYzaKZ/M9J4+64iBmRK
-         gVQrPsTZdKpwqJNvUm9iqtTzqOifY++YIXzyOnHIzVwuSZ1Dh/WlPQwlMLVKbOYIS0ZS
-         iCkto3cTdrAlqiuXht8FpbBeQMspeSMiITCkzl7kSDOREgOUilJLAHi/hE8RZnOfFLnT
-         PMZQ/zFSS6bypt1bXmENsB6LGClj3UqliEtxDPEGfWuSMZTSfMfyxTC2xqbRYdhMyS3V
-         t4zQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796087836; x=1796692636; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-        b=QN1etWn6hI/tDhCEShpHxyAUYLn4TXfYgF25L0EgP24XRcbucUih4/cdRpYpxbLlzj
-         HGPFIN9WehLPbcm0Yx3IOBVDJmNTJqApPi0uhRNOyvIjQufkb3Qte+ztvuSUuQi51Ggn
-         0cRqUrwjZo2fMJCWyhes6GpJWUwUBc/faYmvvOU2pUgQBFo8LgxwLABjme3eaO7EheUo
-         YmC2y2JHBga2TbHn6MuMy0WBPlxbwrkgPd6nh/zVWbBe8cyZpY7p3OYYTnzI7FpZjAoC
-         AEvzbkLzm5krJXRImPeWNnKdR2gGwgVGfsXY4zszQ6eq03zpCYlwAl3sXmNJq6FBNzNQ
-         ecYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796087836; x=1796692636;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=EM0VXWh4XROHTmk3bjxjOpYzDC3Ffbdf0DUo1GTKozs=;
-        b=PYt/0aqh07U1k5WODyVl3iMqUxX+aQPfEiLKM4HSjm1EqhCfVmvmpppophxBG1i9lv
-         kGxblJq+wqpjrrITVZST/SZWeQ1zVS5FgEyGd8Y3kN2oxp1Ic8QXJ0XdAMW/zV2kleYV
-         TtDP9PMPG9Kk6yxK0fE3eh8HG+7r9h9vm7rfGbDHlSDFdkTcTX8MhUck+zJ4erPCmyjN
-         XuPTPUfRHYfOD8v2jnvlfkdQ3zLm3f1ozs2pF/Ik7VjQcC/ZJRdEgMXiXoyQ73yV4mcC
-         fDKAVnH3mpa0ypxvrmYGnow+BBL209+synEYMeOvWvTR3m913Dxhcj1es8gZeAoA7kKQ
-         4eqA==
-X-Forwarded-Encrypted: i=1; AL+hErGaw2eOoE4mZMqHn536Cx8LWRjMZHoJYxhSE2U0tAPFvuTBSLsxK2Nm/+on8qSW+djIzdE+NzlB+5qNbGmem7w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z956F1BmbroYuOtUC+YtN5NiSgaHQoyzt2/y2rehyV0H2AizqDl
-	yAtP2uBK9i0850R5Qf5uO3aDzM4kLSnfvculJNDguYT8MZ63w60+0D0QRy5cTIICbp3gTCQ/2tl
-	ULMJ3r3cAoOGzR4/2Lq1eaG2DcEs0IWg=
-X-Gm-Gg: AZFdTZfuA2BTmnMPcwl0QXqnSBaWOlcC0HO1sJB6SdqjDQ4iwYjOdCkNRrgl7BHZwv9
-	i/TBxHVRT2NEK27GA/tC0MtVpojJUinK3lxS4oRRV+IB//AOzj6Zaga1Y0CMrGXd9YvUFJUZpZr
-	BrQlajlVJ8JNeCpi3H7FfcWAcGHzA7UxnZROZTwYZmpzwDwZwbRBwVBTjtstWmeLMaUEVFQjFnx
-	soTRaocSBqbu8bNBbekn+zdsmsi90XK+HehS6zk2NA8lgViRGcb7uXLhaGVP8UShs2doV8Z0ptP
-	6wBV1guKqmRNeF0zkHSwCQPk5zAGQiNicHNTKCO0ex8thb4xePN7sS8BJ9czwTtb5oL+hBTwBwy
-	6mAajczAd63ouf1ipTy6h69o5wEtB43LuipyCwKAhrWEsgEvEmtQaT/NQNhidsbNAntPEiEelm9
-	OhDGgQC4RrTvvuH1x9Cv8VINaF3Y0ZfurTs0qZ6KiKEvw5k/xY
-X-Received: by 2002:a05:6808:1a1f:b0:4d6:93c3:3e8e with SMTP id
- 5614622812f47-57a0d2e7173mr32435081b6e.65.1796087836414; Mon, 30 Nov 2026
- 17:17:16 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Mon, 30 Nov 2026 20:17:13 -0500
-In-Reply-To: <aw4XeQOYZ-7iz2uG@os-N5J97HY9XQ.tail2dda0.ts.net>
-References: <20261126-hugetlb-resv-drgn-v1-1-345a6ee7c08c@gmail.com>
- <FDAF27F6-A5D1-4911-BB86-6645272E2BD3@linux.dev> <179578806997.38.3754686117717776990.b4-reply@b4>
- <43b57ca6-cffe-4fc8-9622-c3e3645d2976@kernel.org> <CANOyQmF=a=iPi65witUpcEtSMtVQ4g-0g5NeS2aa755c4gKC3A@mail.gmail.com>
- <aw4XeQOYZ-7iz2uG@os-N5J97HY9XQ.tail2dda0.ts.net>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=PfXv8goY
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B12YofF639612;
+	Tue, 1 Dec 2026 09:50:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pp1; bh=XbP6DHMe6PdhBeDe8tIwFoGt5wkk7V
+	QoI+w72CuMNi4=; b=PfXv8goYy+iyO/UmDBnOaxtQKxc6sbPKNOw9tUdcCgTvPp
+	EP8o9ojABnBUgozs0dJIyAIPU86OH/apy2HRKU0pRxLvFJgB8hx1ZcBrWhdyS977
+	r2lWNU3j7IRIWYZvfAUhoiCrx5KgiksF5hq0ppjawyYy6195pyjyfsYWUKYOs8ZH
+	FaJaPx8RW+c458Bi1xEk73K/etO157YXYVt2bR27oBe6G4Ezo4vlMbdO5pzWi5Ml
+	zesL97uhh+x7gUQePaVSy9dRHaaGn43SSfrqfuwwd//z1S5tx4ci4ob7uA512QXl
+	WaGF2YG56Lx6dg0SO/O/OKKKGAZM4iyIVCo8jHLw==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pku3fuh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 09:50:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B17qa6G3950095;
+	Tue, 1 Dec 2026 09:50:31 GMT
+Received: from smtprelay03.fra02v.mail.ibm.com ([9.218.2.224])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j8bgggf18-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 01 Dec 2026 09:50:31 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay03.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B19oSm344892516
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 1 Dec 2026 09:50:28 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 301E020040;
+	Tue,  1 Dec 2026 09:50:28 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B21BD2004B;
+	Tue,  1 Dec 2026 09:50:27 +0000 (GMT)
+Received: from osiris (unknown [9.111.42.74])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTPS;
+	Tue,  1 Dec 2026 09:50:27 +0000 (GMT)
+Date: Tue, 1 Dec 2026 10:50:26 +0100
+From: Heiko Carstens <hca@linux.ibm.com>
+To: Stephen Brennan <stephen.s.brennan@oracle.com>
+Cc: Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>, linux-s390@vger.kernel.org,
+        linux-debuggers@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>
+Subject: Re: [PATCH v2] s390: add CFI directives for call_on_stack
+Message-ID: <20261201095026.26945A86-hca@linux.ibm.com>
+References: <20261130214633.170560-1-stephen.s.brennan@oracle.com>
 X-Mailing-List: linux-debuggers@vger.kernel.org
 List-Id: <linux-debuggers.vger.kernel.org>
 List-Post: <mailto:linux-debuggers@vger.kernel.org>
@@ -111,101 +94,71 @@ List-Unsubscribe: <mailto:linux-debuggers+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-debuggers+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Mon, 30 Nov 2026 20:17:13 -0500
-X-Gm-Features: Aa3M54qGpN_sBHfIL4BSKOUj-Wc9DN-dVZpbUIGHOh-UTriIxULEEfVIkIiNHh8
-Message-ID: <CANOyQmEAe945TGN5rNJ_tFdgF-23bx2384_mkuk_vPKp6HNxBA@mail.gmail.com>
-Subject: Re: [PATCH] tools/mm: add a drgn script to show HugeTLB reservations
-To: osandov@osandov.com
-Cc: vbabka@kernel.org, muchun.song@linux.dev, ackerleytng@google.com, 
-	akpm@linux-foundation.org, david@kernel.org, enderaoelyther@gmail.com, 
-	joshua.hahnjy@gmail.com, kmehltretter@gmail.com, liam@infradead.org, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, mhocko@suse.com, 
-	osalvador@suse.de, rppt@kernel.org, usama.arif@linux.dev, 
-	zhoujinmeng@bytedance.com, ye.liu@linux.dev, linux-debuggers@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130214633.170560-1-stephen.s.brennan@oracle.com>
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b0e9868 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=17FYL03jAAAA:20
+ a=yPCof4ZbAAAA:8 a=VnNF1IyMAAAA:8 a=NHV7Ha0uC3VOG44dLV0A:9 a=CjuIK1q_8ugA:10
+ a=bA3UWDv6hWIuX7UZL3qL:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfXwyNJyFzl/A9X
+ CA/Z5pNgCVNG0yOvyr3xrgxWl7CI/MvXp72N1IrZUiLvbAD3oamg5u5dfWb0jdxcDgNJkn1hFzT
+ aV+clP5+gjoVDyw8ZZ2j9KCpZdsjW2y0ED5iUWSUzWqvCg0XIq1QR0ZH8mkOorqV1tFoQW+KtEk
+ lPfhll/bynCHDhi0i6MfVkds6Jcu3fJywtY+hcW8RrfPAEmTgB04JxSuODNrvBrthZ9mEaG1wOV
+ Qc1JDXrNwvlLcpaS0GJSf9MoKkXp1rJHkx5JWsf3MJQG2p8mcpoxwQO1Lgq+hQEyw/Nm2hQRVmj
+ erig5OqnkSSo7KVbHAW0IpkVWQa2TdzWI4h7MdQ2G1uBs7Eg+caJKsB0I/GNRCrkwYJaXAhCabb
+ XBxfW3uutvRor155tPsMZmUQgyk9LD2zfr+9frhnNWdg1b1u9gdKE7aUc/zzTSHlHi6yz9Hgv45
+ Ny21+AGHwVgaoV8X4eA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzOCBTYWx0ZWRfX4pm+o7pMN2XO
+ sfyP/yOYl/gqabY3ymBcTPtB74z0VQPN6R+yeOWXLMKK45QBGaKkSEYLa/St1jDLqSGChB89KhM
+ Xek8fR572cSC5zKFio9m3X9csUtyk5A=
+X-Proofpoint-ORIG-GUID: SQ-EbmuS9s2CE2Tw8dJakEn_khY0O5oh
+X-Proofpoint-GUID: SQ-EbmuS9s2CE2Tw8dJakEn_khY0O5oh
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612010038
 
-Hi Omar,
+On Mon, Nov 30, 2026 at 01:46:28PM -0800, Stephen Brennan wrote:
+> When debugging s390 on drgn, we experience two issues. First, when a
+> panic is triggered on CPU 0, drgn is unable to unwind past a stack
+> switching event[1,2]. Second, drgn is unable to unwind through an
+> interrupt exception frame.
+> 
+> It turns out that the reason for both is the generated call_on_stack()
+> assembly. It modifies %r15 (the stack pointer) without any CFI
+> directives describing this change. Thus, the compiler-generated CFI is
+> wrong, and drgn tries to unwind using rules based on the wrong SP value.
+> 
+> To resolve this, use a callee-saved register to store the CFA before the
+> call. Then, emit a CFI directive describing the change. So long as DWARF
+> CFI is used to unwind all leaf functions, the register value should be
+> recoverable, so unwinders will be able to use it to determine the CFA
+> and continue to the new stack.
+> 
+> I've tested this only in a QEMU VM using drgn's vmtest framework.
+> With the patch, drgn is able to unwind through two stack changes: the
+> change to the IRQ stack, and the change to the CPU0 nodat_stack during a
+> panic on CPU 0.
+> 
+> [1]: https://github.com/osandov/drgn/blob/97b613c23bd4d100a61b3b06fb1b5097fcef9f61/vmtest/enter_kdump.py#L69-L74
+> [2]: https://github.com/osandov/drgn/blob/97b613c23bd4d100a61b3b06fb1b5097fcef9f61/tests/linux_kernel/vmcore/test_vmcore.py#L19-L25
+> 
+> Signed-off-by: Stephen Brennan <stephen.s.brennan@oracle.com>
+> ---
+>  arch/s390/include/asm/stacktrace.h | 13 ++++++++++++-
+>  1 file changed, 12 insertions(+), 1 deletion(-)
 
-> To be fair, just about everything in drgn is closely tied to subsystem
-> internals, so I don't think that has much weight on where a script
-> should go, and that wasn't my point in
-> https://lore.kernel.org/r/aACaf4_molKromnT@telecaster.
+Reviewed-by: Heiko Carstens <hca@linux.ibm.com>
 
-I agree with you on this.
+Up to Alexander to pick this up - will be routed via s390.
 
-> 1. How reusable is it?
-> a. Very generic -> drgn helper
-> b. Specific but generally useful -> drgn tool or contrib directory
-> c. Very specific to a handful of developers of a specific subsystem
-> -> kernel tree
-
-Yep, that's also why I submitted this to tools/mm/ in the first place.
-The tool seems fairly specialized, at least in its current form.
-
-> 2. Who will test and maintain it for kernel changes?
-> a. Kernel developer -> kernel tree
-> b. Author will support all kernel versions and write unit tests ->
-> drgn can take it and maintain it from there
-> c. Nobody -> either drgn contrib directory or kernel tree, doesn't
-> really matter. The former is usually easier
-
-Personally, I'd be happy to maintain the script for mainline and major
-kernel releases. I'm also willing to write unit tests, though that
-might take a back seat when things get busy on my end.
-
-Thanks for your perspective, Omar! These guidelines look quite
-reasonable to me, and I'd be interested in hearing what others
-think :)
-
-Thanks,
-Aveline Noir
-
-On Mon, 30 Nov 2026 16:40:25 -0800, Omar Sandoval <osandov@osandov.com> wrote:
-> On Fri, Nov 27, 2026 at 08:14:19PM -0800, Aveline Noir wrote:
-> > Hi Vlastimil,
-> >
-> > > and automatically detecting which scheme applies (not from version, but from
-> > > what fields exist or not in the relevant structs, etc). Like e.g. the crash
-> > > tool does.
-> >
-> > LGTM! I'll work on that :)
-> >
-> > > IMHO it's better if the support is part of drgn itself and can be adjusted
-> > > with kernel changes while still supporting older kernels at the same time,
-> > > [...]
-> > > the user, who doesn't need to fish for the right kernel version's scripts.
-> > > Which may anyway become out of sync because nobody notices, and are only
-> > > fixed in a later version.
-> >
-> > Regarding placement, this ties into the discussion you, Omar, and Ye had
-> > back in July:
-> >
-> > https://lore.kernel.org/all/20260715-b4-objext_split-v1-0-9a49c4ccf4c3@kernel.org/T/
-> >
-> > For tools closely tied to subsystem internals and accounting logic, I
-> > think there is still value in keeping them in-tree alongside the kernel
-> > implementation, as it can make tracking relevant changes and maintaining
-> > the tools easier.
->
-> To be fair, just about everything in drgn is closely tied to subsystem
-> internals, so I don't think that has much weight on where a script
-> should go, and that wasn't my point in
-> https://lore.kernel.org/r/aACaf4_molKromnT@telecaster.
->
-> To phrase my preferred guidelines from that message differently:
->
-> 1. How reusable is it?
-> a. Very generic -> drgn helper
-> b. Specific but generally useful -> drgn tool or contrib directory
-> c. Very specific to a handful of developers of a specific subsystem
-> -> kernel tree
-> 2. Who will test and maintain it for kernel changes?
-> a. Kernel developer -> kernel tree
-> b. Author will support all kernel versions and write unit tests ->
-> drgn can take it and maintain it from there
-> c. Nobody -> either drgn contrib directory or kernel tree, doesn't
-> really matter. The former is usually easier
->
-> Thanks,
-> Omar
+Thanks a lot!

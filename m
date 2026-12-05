@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796449468;
-	b=jta8KNZ1aO3FzGn8bwfrWkYx1CAkrdX0YLBAqKMfUmQaOE0flEta76M9sn6zJE+EG9Pj
-	 +GVujJrBTgGPAM40kgt5178AJnsGzM35zh9YH6EudreTPZqbMxkYcnLS0U5vhFlaHial8
-	 wdow7FrqTbqBbPpQHSBzhgqym+NPA05P1CeSB8Em3kt25ERQ7R/ut7mXIFo5Pp9tydUUk
-	 MTdyHfXqzCuRv0EAUHd1gygz1+b/VzF28NUq6lGN01sdBlLuO55ke5j8FAFdO7rJBB+4R
-	 LGTAMgo8jGxKYpVeZpjOw5lgJVWOGWlctAmtrVi7iICLKQwTinmjnHXoDYXLy47lfDw==
+	t=1796485860;
+	b=YDuxNlaWqVZx95Jj0mbbtzRS9TUPD7QVgbXhJMQULFbid9meNdWWR4NUPlXsUp/I3Ybr
+	 69HZh8TDdOgjF0REuwR+TbJpGAXrMFx438yuFN6JTGc06zRkStZB2jSetJOMl1hrRMunE
+	 AHUBB8TTIHiHwViUEegf3N+rhNIoSD75W5g4pfveO0jUrUUs2SS/Pnuy7MvXG5WLyBnbc
+	 ZfV7HxoeHCBDSLLyhgT61LclmvkIlSKGfZZnIlR0b5Ptk5zwe/UltaYLYv8Xtl28X9XFM
+	 OEc9wGV9Lep8Y66J47vBxiHlzFyHnKQjOi4fTfW01eLRkw8U1nv68TF4g4O0O+Vkduw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796449468;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=LZyAgl1vYZFmfkxXob0nx8NOenvOsG6ZPs9IMY2ydNk=;
-	b=yJVkV1Z0tc9Ube/PGTHHrMVMq2Ibn7sRzOVCHym7AvqOCPPYi3kc5YREnTXmZKYV5008
-	 50JEuw4LnuWeEmJ/E8SCb7LZdYu7/RR0KMvXbtiSRjlp70qVjUnda6nQRMzXQ7mqDkSWh
-	 IjMJkFR7//4ruKdmlMBrUgHiqWCvbU34sLJmnvt8lZMFw3Nnof3fHM9PhTJqnzgw0de7O
-	 UBJa/crqtQffOuabXSnU1upsKxNwqghH0uFdSdtSQnLP1Fnlq+8OsPmTm1coGwPvy6pm9
-	 9x2cgd7Qoe5tc0E6yYXs7A5VL5ZjOumhY4PD8R7kr7ZQyhYUfRSXyOMFK8QMSMZo5tg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796485860;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:To:
+	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=7f1RMgHD+CuoUqpjg3Ef5Cng19pNd1JGogv4gaiM/PU=;
+	b=ZeKsvzVQsM9FQ6gk8Z2JXwP8OtuTIpI7274kxdbMh8iYLdQVHoBcxBgvG77lYEy89Ekr
+	 ku3G03sr8BtS1Z72CneZrqIYisp8Oc37a/8eVTw2B5qXaKMbGkWMLuOvrOsdhMNAYmdRp
+	 KJvxehNLv+8AlmQidglzr4YAoZGtU8N2Xju3WMfa2AMM1SbAjkbpuheicpkCySZWK+9sw
+	 9uWo6ptd0nFDUf6gtqvFQSiXhOamHKYNXNTJ1uIPsMpJiYcqWWHON84wxtr6/7chv3diB
+	 SpGAjUGdOAZbCOudI7iGSi12qLLoWik24oY4CnpP424UgQeybpGcHpb0DN3WPr2wdLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k95PLRfG;
-	arc=none smtp.remote-ip=74.125.227.133
-Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TC04nrQ/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36CD4606A32D
-	for <linux-debuggers@vger.kernel.org>; Sat,  5 Dec 2026 05:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36CD4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D23B606A322;
+	Sat,  5 Dec 2026 15:51:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k95PLRfG
-Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so5403625ad.0
-        for <linux-debuggers@vger.kernel.org>; Fri, 04 Dec 2026 21:44:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796449467; x=1797054267; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=LZyAgl1vYZFmfkxXob0nx8NOenvOsG6ZPs9IMY2ydNk=;
-        b=k95PLRfGNing487pmPMmqIf6G6BXaEEBhb8n68+PJgXbcS3LfetiI7uqu/5YD2z9bC
-         9MJcLFVce0NVMqvdCHu2pjxzZhGyuOkRF8AMkVKhAKqXJSduF0HQV1lywlzadA6Jln3x
-         CjQHhCzvGV+hlilf8FcE1vUAxD1SdCo1afzbhWWonic1QrWUC2Ss9u0n5EwJ+8eEt7bo
-         bgvajOJzCKwphTJI++ZKUEMTi40j6QRmjqjvYsIPAADy95YBv4JorFWDnT1VrN+LIYkL
-         iKuJx2fz3492q865qjd9EshD9g+ahs1o+b67Ivzf1S4HLW3sEQIoPMZ3D+QzcSgPNL88
-         p8iQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796449467; x=1797054267;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=LZyAgl1vYZFmfkxXob0nx8NOenvOsG6ZPs9IMY2ydNk=;
-        b=2WLlSbI8CmoQeq07npjZ36fxITvP3Lqg8LPPDatVWsH0SlK0+A0+xlVstwRrNjx9MQ
-         HjuHJ77qqpWRmU9SzqymSXtfiqTjCshzxkqXSardIh5fzMxSwQ4BJRu8ZniSwvEriyK0
-         oZkkBA6kKi40V7oBZZIgXh5gEV6gv0yX/YaQHl+9DYNB5Bto1ixSxo5siCkf9PDSmUPo
-         1M3mPVzUH5G3YVQwRqkvHgS0KN9Zp6wBHfiB0SEEdNnCO9g5BjbkUaNhjhTXg6mlSsJt
-         N56SgzjQ/xEFTkB7fyVzsS30xVqk/kXay/fEdHgapJzs9/L2MfsanDxXWte0KCR6OrUg
-         BBKw==
-X-Forwarded-Encrypted: i=1; AL+hErFvdxQIPYyLak7RePCZDjrNIsYTLOuT5HnyijcNcj5vEnwF7RcjSiiylNQLvgXUhVFYvhKZ9sAWHxuLzKb+JQ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9ETTlulkIjLljCRGV/1mwrMOZZpin7eaZkw1eG6hBfiEe1Mrc
-	kJQ6q4fJGg4kBJklOu3rcV6tsRn+cHATPOrJRYLKTAUkZ81gREL2u50D
-X-Gm-Gg: AZFdTZcC1PhkolBcuPjPd65pkCDdJik4lvsq6I483Hlg6plbNKV5eOjsoliZuc9Gdvs
-	9BY6V0KSNgOOZgDBCNH7g4G3maEODDiTLgPadnfy8OJpiUvpFMRKUXkSiaqza2H9uj/NbqIGRYp
-	r6LomDPsj1oHCpf8EDYDUOIitP+Hall3IQHS19n95wM4jUhHpD5pROZ4hNbUCPTiBTtLtIP/i/Q
-	z6vBZYo7yDIdpkKL+WwTj8ctXkbhpTjj7ij8f9FNIOSVH6JL+FZPKv46LK/wT/RXupB0KM9DB4V
-	BEUHY003vraqTZUfQHBeTgpEk0OZVpGSb3SfYA2bWv8yxriZXpWL2r64A6u8KHy/snHw3yktSH8
-	50K421iCAW3NVyu70Nx76ZwxnEWQwleeM/ajDZCfI49v3K6qp/jt00cfM1QnUVVWzKExNejp69X
-	616LE8oRHaSvj6DZn0J/qwQYPDyaOSTF4umOJncHGRDko1Ch5djU3xqNYQgyovPKp2JI6caMrr/
-	UUMK8aYCQofJveGXImO3gxJNzRFNuVKba7rrXxYR25fsci1wOBZJxk4WN0WBi2rcgKmzaqKd16k
-	kT5dv8qQdEupvSIK7UHoO9+U+2ZlXzmjtF7AUGZ9D5jdKld1GTDT0gzIbrAiPyDcpuzsyhJtxzz
-	iUnOsadtBq2v9gaI9MIdSYS9OTUNH2N/3MhZQg41J5t9F4gJ4xvrzva+Bph7tHQ==
-X-Received: by 2002:a17:902:ef50:b0:2e9:cd03:b432 with SMTP id d9443c01a7336-2f1ba265075mr35436235ad.60.1796449467135;
-        Fri, 04 Dec 2026 21:44:27 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78f9e40sm22326605ad.23.2026.12.04.21.44.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 21:44:26 -0800 (PST)
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sat, 05 Dec 2026 16:33:41 +1100
-Subject: [PATCH v2] tools/mm: add a drgn script to show HugeTLB
- reservations
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TC04nrQ/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3D51F0092B;
+	Sat,  5 Dec 2026 15:50:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796485859;
+	bh=7f1RMgHD+CuoUqpjg3Ef5Cng19pNd1JGogv4gaiM/PU=;
+	h=Date:To:Cc:References:Subject:From:In-Reply-To;
+	b=TC04nrQ/w1Jq58oLH2xRgcUPrItEGFIZnmdQj8HpoeJChqvx/Fi+1IPOz80Tvxe5P
+	 VqyLETGM9yPjOXyLYxCAGtZAzgqoARVipwd8FLdeJ9sxESBomMnCn/818DenjJdlpU
+	 BqOLfg78Y+ghkpuzM/LkzmTGHxJhx7pzReWD5RCNTRA91YbGsYN+9pzkFeq35s+6yD
+	 IqvZMjDQBwfEee+6i5v9RVAQuqFR5Xle+kVH6+eesQH6Amua+WpndB39mH+p0HK3PL
+	 B+TEPfg2WvJiCHUahhfdUAgXjebSkRGcRByd8eiS9b4xxvjbGgILEpvK0tGB1IYBv8
+	 dLJe8Pv7a4G6Q==
+Message-ID: <82856b19-e0b4-4f96-aea1-118172d36528@kernel.org>
+Date: Sat, 5 Dec 2026 15:50:56 +0000
 X-Mailing-List: linux-debuggers@vger.kernel.org
 List-Id: <linux-debuggers.vger.kernel.org>
 List-Post: <mailto:linux-debuggers@vger.kernel.org>
@@ -92,566 +51,69 @@ List-Unsubscribe: <mailto:linux-debuggers+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-debuggers+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+To: max@linux.ibm.com
+Cc: acme@kernel.org, alan.maguire@oracle.com, dwarves@vger.kernel.org,
+ iii@linux.ibm.com, linux-debuggers@vger.kernel.org
+References: <20261122210636.2896891-5-max@linux.ibm.com>
+Subject: Re: [PATCH dwarves v1 1/2] dwarf_loader: Support in-memory return
+ values for s390
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <20261122210636.2896891-5-max@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-hugetlb-resv-drgn-v2-1-a003280b7e1a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32OQQ7CIBBFr2JYO1qwQuPKe5gugE4B01IDLdE0v
- bulmrhz+SZvXv5MIgaHkVx2MwmYXHSDX4Htd0Rb6Q2Ca1YmrGCcUsbBTgbHTkHAmKAJxoMWXIi
- Wt1VVNmT9ewRs3XNr3uoPx0ndUY85lA0lI4IK0mubT9/k8ZfMQhati+MQXtu6RHPw35BEgcKpP
- EuOKHRR6avppesOeuhJvSzLG3dE0vTtAAAA
-X-Change-ID: 20261126-hugetlb-resv-drgn-c7677f6f884d
-To: Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Usama Arif <usama.arif@linux.dev>, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- Ackerley Tng <ackerleytng@google.com>, Zhao Li <enderaoelyther@gmail.com>, 
- Jinmeng Zhou <zhoujinmeng@bytedance.com>, linux-mm@kvack.org, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- linux-kernel@vger.kernel.org, Omar Sandoval <osandov@osandov.com>, 
- ye.liu@linux.dev, linux-debuggers@vger.kernel.org
-X-Mailer: b4 0.16.0
 
-Add a drgn script, show_hugetlb_resv.py, to show where HugeTLB
-reservations are held in a live kernel or vmcore.
+> The s390 ABI returns any aggregate and scalars larger than 8 bytes, such
+> as __int128, in a return value buffer allocated by the caller.
+> This buffer's address is treated like a "hidden argument" and passed
+> by the caller in %r2. The function's first parameter is passed in %r3.
+> 
+> Without this change pahole skips such functions and with "--verbose"
+> prints a message like this:
+> 
+> <function> : skipping BTF encoding of function due to unexpected register usage for parameter
+> 
+> Set the first parameter register index (reg_idx) to the proper value.
+> Move function's return type resolution before parameters
+> are analyzed, because the analysis depends on the return type.
+> 
+> Although param_loc_supported is not set for s390, calculate
+> the reg_idx in function__match_clang_parameter_locations in case
+> the flag is enabled in the future.
+> 
+> The change affects only s390.
+> 
+> Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
+> Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> 
 
-HugePages_Rsvd in /proc/meminfo only reports the global reservation
-count for the default huge page size. It cannot show which files,
-private mappings or hugetlbfs mounts hold those reservations, or whether
-a subpool is below its minimum.
+Thanks for these changes! AI review flagged an issue that
+vector and complex types weren't handled and suggested this
+as a fix:
 
-The script walks those objects per huge page size, compares their
-reservations with resv_huge_pages, and checks subpool minima separately.
-It reads internal hugetlb and hugetlbfs structures, so keeping it in
-tools/mm/ lets it be updated alongside them.
 
-Probe the target kernel layout for VMA flag bits, reservation maps and
-subpool pointers so the same script can read older vmcores.
+--- a/dwarf_loader.c
++++ b/dwarf_loader.c
+@@ -4131,9 +4131,18 @@ static bool tag__is_aggregate(const struct tag *type)
 
-Usage:
+ static bool s390x__ret_in_memory(const struct tag *type, const struct cu *cu)
+ {
++       /* Vector ABI: vectors of up to 16 bytes are returned in %v24. */
++       if (tag__is_vector(type))
++               return tag__size(type, cu) > 16;
++
+        if (tag__is_aggregate(type))
+                return true;
 
-  drgn -c vmcore -s vmlinux tools/mm/show_hugetlb_resv.py [--json]
-  drgn -k tools/mm/show_hugetlb_resv.py [--json]
++       /* Complex types are always returned in memory. */
++       if (tag__is_base_type(type, cu) &&
++           tag__base_type(type)->float_type == BT_FP_CMPLX)
++               return true;
++
+        return tag__size(type, cu) > 8;
+ }
 
-Output from a vmcore taken before commit e4949a80f3b0 ("mm/hugetlb: fix
-subpool minimum reservation rollback"). All three reserved pages are
-attributed, but the mount is one page below its four-page minimum:
-
-  source=dump status=mismatch (counts in huge pages)
-
-  2048 KiB: nr_huge_pages=4 free_huge_pages=4 resv_huge_pages=3
-    inode_resv=3 private_resv=0 mounted_resv=0
-    attributed=3 unattributed=+0 resv_floor=4 floor_shortfall=1
-    sb=0xff11000004000000 path='/huge' min_hpages=4 rsv_hpages=0
-      min_shortfall=1 used_hpages=3
-      ino=191 name='a' resv_map_pages=3 instantiated=0 outstanding=3
-
-With the fix applied, the same test leaves rsv_hpages=1 and no
-min_shortfall.
-
-Signed-off-by: Aveline Noir <jm5905938@gmail.com>
----
-v2 follows Vlastimil's suggestion and detects the target kernel layout
-from the available struct fields and constants. On older kernels, it
-falls back to the legacy VMA flag masks, reads the reservation map from
-the inode mapping, and reads the subpool pointer from the tail page.
-
-Tested with drgn 0.3.0 on x86-64 QEMU vmcores from Linux 5.14, 5.15,
-6.1, 6.6, 6.12 and 6.18.
-
-Previous version
-https://lore.kernel.org/r/20261126-hugetlb-resv-drgn-v1-1-345a6ee7c08c@gmail.com
----
- MAINTAINERS                   |   5 +
- tools/mm/show_hugetlb_resv.py | 461 ++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 466 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 5c06967640fd..ca997da3210c 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -12353,6 +12353,11 @@ F:	drivers/power/supply/huawei-gaokun-battery.c
- F:	drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c
- F:	include/linux/platform_data/huawei-gaokun-ec.h
- 
-+HUGETLB RESERVATION DEBUG SCRIPT
-+M:	Aveline Noir <jm5905938@gmail.com>
-+S:	Maintained
-+F:	tools/mm/show_hugetlb_resv.py
-+
- HUGETLB SUBSYSTEM
- M:	Muchun Song <muchun.song@linux.dev>
- M:	Oscar Salvador <osalvador@suse.de>
-diff --git a/tools/mm/show_hugetlb_resv.py b/tools/mm/show_hugetlb_resv.py
-new file mode 100755
-index 000000000000..a3ee2dd62256
---- /dev/null
-+++ b/tools/mm/show_hugetlb_resv.py
-@@ -0,0 +1,461 @@
-+#!/usr/bin/env drgn
-+# SPDX-License-Identifier: GPL-2.0-only
-+"""Show where HugeTLB reservations are held, per huge page size.
-+
-+For each huge page size, compares resv_huge_pages against hugetlbfs
-+inodes, private owner VMAs and unused subpool reserves, and flags
-+subpools below their minimum.
-+
-+Exit status: 0 ok, 1 mismatch, 2 incomplete scan.
-+"""
-+
-+import argparse
-+from collections import defaultdict
-+from contextlib import contextmanager
-+import json
-+import stat
-+import sys
-+
-+from drgn import Object, ObjectNotFoundError, ProgramFlags, cast, container_of
-+from drgn.helpers.linux.fs import mount_dst, super_block_for_each_mount
-+from drgn.helpers.linux.hugetlb import for_each_hstate, huge_page_size
-+from drgn.helpers.linux.list import (
-+    hlist_for_each_entry,
-+    validate_list_for_each_entry,
-+)
-+from drgn.helpers.linux.mm import for_each_vma
-+from drgn.helpers.linux.pid import for_each_task
-+
-+# Preprocessor macros in mm/hugetlb.c.
-+HPAGE_RESV_OWNER = 1
-+HPAGE_RESV_MASK = 3
-+
-+
-+def error_text(err):
-+    return f"{type(err).__name__}: {err}"
-+
-+
-+@contextmanager
-+def record_errors(issues, what):
-+    try:
-+        yield
-+    except Exception as err:
-+        issues.append(f"{what}: {error_text(err)}")
-+
-+
-+def file_regions(resv_map):
-+    if resv_map.adds_in_progress:
-+        raise ValueError("resv_map update in progress")
-+    head = resv_map.regions.address_of_()
-+    for entry in validate_list_for_each_entry("struct file_region", head,
-+                                              "link"):
-+        rg = entry[0].read_()
-+        yield int(rg.member_("from")), int(rg.to)
-+
-+
-+def read_inode(inode, hpage_size, legacy_map_member):
-+    if legacy_map_member is None:
-+        info = container_of(inode, "struct hugetlbfs_inode_info", "vfs_inode")
-+        resv_map = info.resv_map.read_()
-+    else:
-+        slot = inode.i_data.member_(legacy_map_member)
-+        resv_map = cast("struct resv_map *", slot).read_()
-+    resv_map_pages = sum(
-+        to_idx - from_idx
-+        for from_idx, to_idx in file_regions(resv_map)
-+    )
-+    instantiated = int(inode.i_blocks) * 512 // hpage_size
-+    # Internal SysV shm and memfd inodes still carry a dentry name here.
-+    name = None
-+    try:
-+        alias = inode.i_dentry.first.read_()
-+        if alias:
-+            dentry = container_of(alias, "struct dentry", "d_alias")
-+            raw = dentry.d_name.name.string_()
-+            name = raw.decode("utf-8", "backslashreplace")
-+    except Exception:
-+        pass
-+    res = {
-+        "inode": int(inode),
-+        "ino": int(inode.i_ino),
-+        "name": name,
-+        "resv_map_pages": resv_map_pages,
-+        "instantiated": instantiated,
-+        "outstanding": resv_map_pages - instantiated,
-+    }
-+    if instantiated > resv_map_pages:
-+        res["outstanding"] = None
-+        res["excess"] = instantiated - resv_map_pages
-+    return res
-+
-+
-+def subpool_limits(spool):
-+    min_hpages = rsv_hpages = 0
-+    max_hpages = used_hpages = min_shortfall = None
-+    if spool is not None:
-+        if spool.min_hpages != -1:
-+            min_hpages = int(spool.min_hpages)
-+            rsv_hpages = int(spool.rsv_hpages)
-+        if spool.max_hpages != -1:
-+            max_hpages = int(spool.max_hpages)
-+            used_hpages = int(spool.used_hpages)
-+            min_shortfall = max(0, min_hpages - used_hpages - rsv_hpages)
-+    return {
-+        "min_hpages": min_hpages,
-+        "rsv_hpages": rsv_hpages,
-+        "max_hpages": max_hpages,
-+        "used_hpages": used_hpages,
-+        "min_shortfall": min_shortfall,
-+    }
-+
-+
-+def init_ns_mount_path(sb):
-+    try:
-+        init_ns = sb.prog_["init_task"].nsproxy.mnt_ns.read_()
-+        for mnt in super_block_for_each_mount(sb):
-+            if mnt.mnt_ns == init_ns:
-+                return mount_dst(mnt).decode("utf-8", "backslashreplace")
-+    except Exception as err:
-+        print(f"warning: mount path for sb {int(sb):#x}: {error_text(err)}",
-+              file=sys.stderr)
-+    return None
-+
-+
-+def collect_superblock(sb, sbi, legacy_map_member, mounted_spools, issues):
-+    spool_ptr = sbi.spool.read_()
-+    mounted_spools.add(int(spool_ptr))
-+    limits = subpool_limits(spool_ptr[0].read_() if spool_ptr else None)
-+    h = sbi.hstate.read_()
-+    hpage_size = int(huge_page_size(h))
-+    # The list walker can yield an inode twice before it detects a cycle.
-+    inodes = {}
-+    with record_errors(issues, f"sb {int(sb):#x} inode list"):
-+        head = sb.s_inodes.address_of_()
-+        for inode in validate_list_for_each_entry("struct inode", head,
-+                                                  "i_sb_list"):
-+            try:
-+                if stat.S_ISREG(int(inode.i_mode)):
-+                    inodes[int(inode)] = read_inode(inode, hpage_size,
-+                                                    legacy_map_member)
-+            except Exception as err:
-+                issues.append(f"inode {int(inode):#x}: {error_text(err)}")
-+    return int(h), {
-+        "sb": int(sb),
-+        "path": init_ns_mount_path(sb),
-+        **limits,
-+        "inodes": list(inodes.values()),
-+    }
-+
-+
-+def hugetlbfs_superblocks(prog, mounted_spools, issues):
-+    by_hstate = defaultdict(list)
-+    with record_errors(issues, "hugetlbfs superblocks"):
-+        head = prog["hugetlbfs_fs_type"].fs_supers.address_of_()
-+        legacy_map_member = None
-+        # Compatibility with kernels storing the map in inode.i_data.
-+        if not prog.type("struct hugetlbfs_inode_info").has_member("resv_map"):
-+            mapping_type = prog.type("struct address_space")
-+            if mapping_type.has_member("i_private_data"):
-+                legacy_map_member = "i_private_data"
-+            else:
-+                legacy_map_member = "private_data"
-+        for sb in hlist_for_each_entry("struct super_block", head,
-+                                       "s_instances"):
-+            with record_errors(issues, f"sb {int(sb):#x}"):
-+                sbi = cast("struct hugetlbfs_sb_info *", sb.s_fs_info.read_())
-+                if not sbi:
-+                    continue
-+                hstate_addr, sb_info = collect_superblock(sb, sbi,
-+                                                          legacy_map_member,
-+                                                          mounted_spools,
-+                                                          issues)
-+                by_hstate[hstate_addr].append(sb_info)
-+    return by_hstate
-+
-+
-+def owner_vmas(task, mm, vm_hugetlb, vm_mayshare, base_page_size):
-+    tgid = int(task.tgid)
-+    comm = task.comm.string_().decode(errors="replace")
-+    for vma in for_each_vma(mm):
-+        flags = int(vma.vm_flags)
-+        if not flags & vm_hugetlb or flags & vm_mayshare:
-+            continue
-+        # Fork clears the child's copy of the pointer; the parent stays owner.
-+        tagged = int(vma.vm_private_data)
-+        if not tagged & HPAGE_RESV_OWNER:
-+            continue
-+        resv_map_addr = tagged & ~HPAGE_RESV_MASK
-+        inode = vma.vm_file.f_inode.read_()
-+        sb = inode.i_sb.read_()
-+        h = cast("struct hugetlbfs_sb_info *", sb.s_fs_info).hstate.read_()
-+        order = int(h.order)
-+        vm_start, vm_end = int(vma.vm_start), int(vma.vm_end)
-+        # Half-open [from_index, to_index) in huge-page offsets.
-+        from_index = int(vma.vm_pgoff) >> order
-+        vma_pages = (vm_end - vm_start) // (base_page_size << order)
-+        yield int(h), {
-+            "tgid": tgid,
-+            "comm": comm,
-+            "mm": int(mm),
-+            "vm_start": vm_start,
-+            "vm_end": vm_end,
-+            "inode": int(inode),
-+            "sb": int(sb),
-+            "resv_map": resv_map_addr,
-+            "from_index": from_index,
-+            "to_index": from_index + vma_pages,
-+            "vma_pages": vma_pages,
-+        }
-+
-+
-+def vma_flag_mask(prog, bit_name, legacy_mask):
-+    try:
-+        bit = prog.constant(bit_name)
-+    except ObjectNotFoundError:
-+        # Compatibility with older kernels that define these flags as C macros.
-+        return legacy_mask
-+    return 1 << int(bit)
-+
-+
-+def private_mappings(prog, issues):
-+    by_resv_map, vmas_by_hstate = defaultdict(list), defaultdict(list)
-+    seen_mms = set()
-+    with record_errors(issues, "private tasks"):
-+        vm_hugetlb = vma_flag_mask(prog, "VMA_HUGETLB_BIT", 0x00400000)
-+        vm_mayshare = vma_flag_mask(prog, "VMA_MAYSHARE_BIT", 0x00000080)
-+        base_page_size = int(prog["PAGE_SIZE"])
-+        for task in for_each_task(prog):
-+            try:
-+                mm = task.mm.read_()
-+                mm_addr = int(mm)
-+                if not mm_addr or mm_addr in seen_mms:
-+                    continue
-+                seen_mms.add(mm_addr)
-+                for hstate_addr, vma in list(owner_vmas(task, mm, vm_hugetlb,
-+                                                        vm_mayshare,
-+                                                        base_page_size)):
-+                    by_resv_map[vma["resv_map"]].append((hstate_addr, vma))
-+            except Exception as err:
-+                issues.append(f"task {int(task):#x}: {error_text(err)}")
-+    # Split VMAs can share a resv_map. Count only the entries in each VMA.
-+    for resv_map_addr, entries in by_resv_map.items():
-+        with record_errors(issues, f"private resv_map {resv_map_addr:#x}"):
-+            resv_map = Object(prog, "struct resv_map *", value=resv_map_addr)
-+            ranges = list(file_regions(resv_map))
-+            for hstate_addr, vma in entries:
-+                from_idx, to_idx = vma["from_index"], vma["to_index"]
-+                consumed = sum(
-+                    max(0, min(to_idx, end_idx) - max(from_idx, start_idx))
-+                    for start_idx, end_idx in ranges
-+                )
-+                vma["consumed"] = consumed
-+                vma["outstanding"] = vma["vma_pages"] - consumed
-+                vmas_by_hstate[hstate_addr].append(vma)
-+    return vmas_by_hstate
-+
-+
-+def detached_subpools(prog, hstate_addr, mounted_spools, issues):
-+    found = []
-+    seen = mounted_spools | {0}
-+    with record_errors(issues, f"hstate {hstate_addr:#x} active folios"):
-+        entry_type = "struct folio"
-+        tail = None
-+        try:
-+            folio_type = prog.type(entry_type)
-+        except LookupError:
-+            folio_type = None
-+        if folio_type is None or not folio_type.has_member("_hugetlb_subpool"):
-+            # Compatibility with kernels storing the subpool in a tail page.
-+            entry_type = "struct page"
-+            tail = int(prog.constant("SUBPAGE_INDEX_SUBPOOL"))
-+
-+        h = Object(prog, "struct hstate *", value=hstate_addr)
-+        head = h.hugepage_activelist.address_of_()
-+        for entry in validate_list_for_each_entry(entry_type, head, "lru"):
-+            try:
-+                if tail is None:
-+                    spool_ptr = int(entry._hugetlb_subpool)
-+                else:
-+                    spool_ptr = int(entry[tail].private)
-+                if spool_ptr in seen:
-+                    continue
-+                seen.add(spool_ptr)
-+                spool = Object(prog, "struct hugepage_subpool *",
-+                               value=spool_ptr)[0].read_()
-+                if spool.count == 0 and spool.min_hpages != -1:
-+                    found.append({
-+                        "subpool": spool_ptr,
-+                        "folio": int(entry),
-+                        **subpool_limits(spool),
-+                    })
-+            except Exception as err:
-+                issues.append(f"folio {int(entry):#x}: {error_text(err)}")
-+    return found
-+
-+
-+def read_hstate_counters(prog):
-+    counters = {}
-+    for h in for_each_hstate(prog):
-+        counters[int(h)] = {
-+            "hstate": int(h),
-+            "size_kib": int(huge_page_size(h)) // 1024,
-+            "nr_huge_pages": int(h.nr_huge_pages),
-+            "free_huge_pages": int(h.free_huge_pages),
-+            "resv_huge_pages": int(h.resv_huge_pages),
-+        }
-+    return counters
-+
-+
-+def reconcile_hstate(prog, hstate_addr, counters, superblocks, mappings,
-+                     mounted_spools, issues):
-+    inodes = [inode for sb in superblocks for inode in sb["inodes"]]
-+    inode_resv = sum(inode["outstanding"] or 0 for inode in inodes)
-+    private_resv = sum(vma["outstanding"] for vma in mappings)
-+    mounted_resv = sum(sb["rsv_hpages"] for sb in superblocks)
-+
-+    active = counters["nr_huge_pages"] - counters["free_huge_pages"]
-+    detached = []
-+    # Pinned folios can keep a subpool alive after unmount.
-+    if active > 0:
-+        detached = detached_subpools(prog, hstate_addr, mounted_spools, issues)
-+    detached_resv = sum(sp["rsv_hpages"] for sp in detached)
-+    attributed = inode_resv + private_resv + mounted_resv + detached_resv
-+    unattributed = counters["resv_huge_pages"] - attributed
-+
-+    subpools = superblocks + detached
-+    # Lower bound: assume every in-use page counts toward a subpool minimum.
-+    resv_floor = max(0, sum(sp["min_hpages"] for sp in subpools) - active)
-+    floor_shortfall = max(0, resv_floor - counters["resv_huge_pages"])
-+
-+    result = {
-+        **counters,
-+        "inode_resv": inode_resv,
-+        "private_resv": private_resv,
-+        "mounted_resv": mounted_resv,
-+    }
-+    if detached:
-+        result["detached_resv"] = detached_resv
-+    result.update({
-+        "attributed": attributed,
-+        "unattributed": unattributed,
-+        "resv_floor": resv_floor,
-+        "floor_shortfall": floor_shortfall,
-+        "superblocks": superblocks,
-+        "private_mappings": mappings,
-+    })
-+    if detached:
-+        result["detached_subpools"] = detached
-+
-+    mismatch = (unattributed != 0 or floor_shortfall > 0
-+                or any(sp["min_shortfall"] for sp in subpools)
-+                or any("excess" in inode for inode in inodes))
-+    return result, mismatch
-+
-+
-+def collect(prog):
-+    live = bool(prog.flags & ProgramFlags.IS_LIVE)
-+    issues, results = [], []
-+    counters = {}
-+    with record_errors(issues, "hstates"):
-+        counters = read_hstate_counters(prog)
-+    mounted_spools = set()
-+    mismatch = False
-+    if counters:
-+        superblocks = hugetlbfs_superblocks(prog, mounted_spools, issues)
-+        private = private_mappings(prog, issues)
-+        for hstate_addr, state in sorted(counters.items(),
-+                                         key=lambda item: item[1]["size_kib"]):
-+            result, has_diff = reconcile_hstate(prog, hstate_addr, state,
-+                                                superblocks[hstate_addr],
-+                                                private[hstate_addr],
-+                                                mounted_spools, issues)
-+            results.append(result)
-+            mismatch |= has_diff
-+        if live:
-+            with record_errors(issues, "hstates recheck"):
-+                if counters != read_hstate_counters(prog):
-+                    issues.append("pool counters changed during scan")
-+    elif not issues:
-+        issues.append("no hstates (CONFIG_HUGETLBFS / debuginfo?)")
-+    status = "mismatch" if mismatch else "ok"
-+    return {
-+        "source": "live" if live else "dump",
-+        "status": "incomplete" if issues else status,
-+        "issues": issues,
-+        "hstates": results,
-+    }
-+
-+
-+def print_report(report):
-+    note = ", non-atomic" if report["source"] == "live" else ""
-+    print("source={source} status={status} "
-+          "(counts in huge pages{note})".format(note=note, **report))
-+    for hstate in report["hstates"]:
-+        print("\n{size_kib} KiB: nr_huge_pages={nr_huge_pages} "
-+              "free_huge_pages={free_huge_pages} "
-+              "resv_huge_pages={resv_huge_pages}".format(**hstate))
-+        extra = (" detached_resv={detached_resv}".format(**hstate)
-+                 if "detached_resv" in hstate else "")
-+        print("  inode_resv={inode_resv} private_resv={private_resv} "
-+              "mounted_resv={mounted_resv}{extra}".format(extra=extra,
-+                                                          **hstate))
-+        print("  attributed={attributed} unattributed={unattributed:+d} "
-+              "resv_floor={resv_floor} "
-+              "floor_shortfall={floor_shortfall}".format(**hstate))
-+        for sb in hstate["superblocks"]:
-+            inodes = [inode for inode in sb["inodes"]
-+                      if inode["outstanding"] != 0]
-+            if not (inodes or sb["min_hpages"] or sb["rsv_hpages"]
-+                    or sb["min_shortfall"]):
-+                continue
-+            path_str = (" path={!r}".format(sb["path"])
-+                        if sb["path"] is not None else "")
-+            print("  sb={sb:#x}{path_str} min_hpages={min_hpages} "
-+                  "rsv_hpages={rsv_hpages}".format(path_str=path_str, **sb))
-+            if sb["min_shortfall"]:
-+                print("    min_shortfall={min_shortfall} "
-+                      "used_hpages={used_hpages}".format(**sb))
-+            for inode in inodes:
-+                tail = ("excess={excess}".format(**inode)
-+                        if "excess" in inode
-+                        else "outstanding={outstanding}".format(**inode))
-+                print("    ino={ino} name={name!r} "
-+                      "resv_map_pages={resv_map_pages} "
-+                      "instantiated={instantiated} "
-+                      "{tail}".format(tail=tail, **inode))
-+        for vma in hstate["private_mappings"]:
-+            if vma["outstanding"]:
-+                print("  tgid={tgid} comm={comm!r} "
-+                      "vma={vm_start:#x}-{vm_end:#x} consumed={consumed} "
-+                      "outstanding={outstanding}".format(**vma))
-+        for sp in hstate.get("detached_subpools", ()):
-+            print("  detached subpool={subpool:#x} min_hpages={min_hpages} "
-+                  "rsv_hpages={rsv_hpages}".format(**sp))
-+            short = (" min_shortfall={min_shortfall} "
-+                     "used_hpages={used_hpages}".format(**sp)
-+                     if sp["min_shortfall"] else "")
-+            print("    folio={folio:#x}{short}".format(short=short, **sp))
-+    for issue in report["issues"]:
-+        print("  incomplete: {}".format(issue))
-+
-+
-+def main():
-+    parser = argparse.ArgumentParser(
-+        usage="drgn -k %(prog)s [--json]\n"
-+              "       drgn -c vmcore -s vmlinux %(prog)s [--json]",
-+        description=__doc__,
-+        formatter_class=argparse.RawDescriptionHelpFormatter,
-+    )
-+    parser.add_argument("--json", action="store_true",
-+                        help="print the full report as JSON")
-+    args = parser.parse_args()
-+    report = collect(prog)
-+    if args.json:
-+        print(json.dumps(report, indent=2))
-+    else:
-+        print_report(report)
-+    return {"ok": 0, "mismatch": 1, "incomplete": 2}[report["status"]]
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
-
----
-base-commit: c8117bff684306f5c1f959d055cc2b24dd67b1eb
-change-id: 20261126-hugetlb-resv-drgn-c7677f6f884d
-
+Given that the changes you have fix all other cases, I'd be happy
+to deal with that as a followup (if it's even needed, these aren't
+types we're going to run into in the kernel much), but just wanted to 
+check in case you did want to roll it in for completeness.

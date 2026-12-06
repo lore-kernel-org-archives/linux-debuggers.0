@@ -1,47 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796485860;
-	b=YDuxNlaWqVZx95Jj0mbbtzRS9TUPD7QVgbXhJMQULFbid9meNdWWR4NUPlXsUp/I3Ybr
-	 69HZh8TDdOgjF0REuwR+TbJpGAXrMFx438yuFN6JTGc06zRkStZB2jSetJOMl1hrRMunE
-	 AHUBB8TTIHiHwViUEegf3N+rhNIoSD75W5g4pfveO0jUrUUs2SS/Pnuy7MvXG5WLyBnbc
-	 ZfV7HxoeHCBDSLLyhgT61LclmvkIlSKGfZZnIlR0b5Ptk5zwe/UltaYLYv8Xtl28X9XFM
-	 OEc9wGV9Lep8Y66J47vBxiHlzFyHnKQjOi4fTfW01eLRkw8U1nv68TF4g4O0O+Vkduw==
+	t=1796538618;
+	b=bn1Ttu4BEx0pLzlKwAyOfvU6uebXM+IYOfCVB9wPV4PoTuyYI+Zd4y9JS+sWXNYXRCDa
+	 rk6JKK1opR26AGxkYATcW1zg+euA7aazzURlc5QGDBAgmrOLBPGA1BuBdILTfVMibSIVI
+	 HR1g1G0D4ZBCe1ktUFLNMMpj7SuYmkvOVYPAo6hH03i7qOPBArYSQRYeqs3I/rnHWEeC8
+	 6/sdqIvBBleZWIZ+uXU3u4KTCVPcQ6wHrIzFwPaVkpqxQFOqgrtE0M7qOI1x/kn9aqVl/
+	 PBc11PUYxgg7oocknHF1sBRiH62ZazWm6tNsLdgKHF/+PT476YDTUM/QC05fb4t02dg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796485860;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7f1RMgHD+CuoUqpjg3Ef5Cng19pNd1JGogv4gaiM/PU=;
-	b=ZeKsvzVQsM9FQ6gk8Z2JXwP8OtuTIpI7274kxdbMh8iYLdQVHoBcxBgvG77lYEy89Ekr
-	 ku3G03sr8BtS1Z72CneZrqIYisp8Oc37a/8eVTw2B5qXaKMbGkWMLuOvrOsdhMNAYmdRp
-	 KJvxehNLv+8AlmQidglzr4YAoZGtU8N2Xju3WMfa2AMM1SbAjkbpuheicpkCySZWK+9sw
-	 9uWo6ptd0nFDUf6gtqvFQSiXhOamHKYNXNTJ1uIPsMpJiYcqWWHON84wxtr6/7chv3diB
-	 SpGAjUGdOAZbCOudI7iGSi12qLLoWik24oY4CnpP424UgQeybpGcHpb0DN3WPr2wdLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=sER9I2jKvvmAQznhw7rYBlLeXRgbTQVm3dSH5VQI5cM=;
+	b=O02WtAocGKrwrblIjdT5pYlRICm1puYj4W7u+yLgwIZsnb9bshjbS83NqsXsjLUYcwCP
+	 HDtHSt04ZtxX8wbDHj6CJpg7ylgi0UjFT/qwgpdbqSIJ53jIrfPZTLKcO1clM9EQClJge
+	 stExp2ZUkKmAAmBr9iUdD1MGw5HiQgC7DMbON8EcLp8VYwOjO6mtV+3Y0ZafRAuSRS6dS
+	 9/ZIZw0e6wW36+xCVY1A+znUy+fJpNtp2j5i9hf9K/6XBqKdBJhWTjc//TjAI1b9OA/Jo
+	 avh+PaDyXOkMyRuFEpir194bcU0/rex78+09+CUisAtuwK52ANtTssNQspyQMqlnenA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="TC04nrQ/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="p5Wf/7+m";
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D23B606A322;
-	Sat,  5 Dec 2026 15:51:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF445606A31F
+	for <linux-debuggers@vger.kernel.org>; Sun,  6 Dec 2026 06:30:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF445606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TC04nrQ/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D3D51F0092B;
-	Sat,  5 Dec 2026 15:50:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796485859;
-	bh=7f1RMgHD+CuoUqpjg3Ef5Cng19pNd1JGogv4gaiM/PU=;
-	h=Date:To:Cc:References:Subject:From:In-Reply-To;
-	b=TC04nrQ/w1Jq58oLH2xRgcUPrItEGFIZnmdQj8HpoeJChqvx/Fi+1IPOz80Tvxe5P
-	 VqyLETGM9yPjOXyLYxCAGtZAzgqoARVipwd8FLdeJ9sxESBomMnCn/818DenjJdlpU
-	 BqOLfg78Y+ghkpuzM/LkzmTGHxJhx7pzReWD5RCNTRA91YbGsYN+9pzkFeq35s+6yD
-	 IqvZMjDQBwfEee+6i5v9RVAQuqFR5Xle+kVH6+eesQH6Amua+WpndB39mH+p0HK3PL
-	 B+TEPfg2WvJiCHUahhfdUAgXjebSkRGcRByd8eiS9b4xxvjbGgILEpvK0tGB1IYBv8
-	 dLJe8Pv7a4G6Q==
-Message-ID: <82856b19-e0b4-4f96-aea1-118172d36528@kernel.org>
-Date: Sat, 5 Dec 2026 15:50:56 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p5Wf/7+m
+Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b542ebfbf1so501676a91.0
+        for <linux-debuggers@vger.kernel.org>; Sat, 05 Dec 2026 22:30:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796538617; x=1797143417; darn=vger.kernel.org;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sER9I2jKvvmAQznhw7rYBlLeXRgbTQVm3dSH5VQI5cM=;
+        b=p5Wf/7+m3ituEcq9ZtXje7ZRzfhPmnJ76l8S25UFFGKxiVatOFVEmYfyVPbeNSM8qT
+         SZld7N8SpZlIqkR8dpI1Dp0fZNeG15G2jdvjBj2v1R1fJT6GpOf7PzJLXpEJBAgzxk/6
+         NLRnDBRHIWMO+e2gyoyCixNsCBllVu1M/tXBE6OVMQJOGQ+5RSwN152Yhl997KXLnHnL
+         8RS5+EqJAUNsDGUOcIrvHA5MkvG6wfCx/RxrFcGUCFTfX18dkEDDQuUd54mwC5QdA0Xx
+         wYZXq3E7RWNRrLZGGUWMqk5rGHPi2LSzpx5lYMhrAe8NTDDqdfIfAqaz3a39gVdaC5sZ
+         Y2Xw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796538617; x=1797143417;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sER9I2jKvvmAQznhw7rYBlLeXRgbTQVm3dSH5VQI5cM=;
+        b=kCZYSV4UpR/KmLk4/FPLKu9xzrXFcbJ/Us3iutj7/YpxcRiUwawgANRYDTzbAy4ZWy
+         MLyywYR4irWhgqJ5OwdrXkmUON1UlfOhX3EpTztSXjK3wAEoquFqMrptfKN+DxEGKx58
+         kyFTJdJtLMxJ/1LGcrwpaZ9z5km8t/bIQcyW6pdf/gmfIDDL0/QuiDbCxVTIeZwXY4bJ
+         ZcxmFNqZv96/EyD7rL4CMrvjEg4efQovBis0Cp2xluDlB5tglr/SyDxcc4p2aRKeUHLk
+         L2/vy3uQXj45Otge/zWDXXpM1fqDVqgopJ5jbiAlCQzOY/pgyjQbri0iwAJB2BWB9Yf7
+         Eqig==
+X-Forwarded-Encrypted: i=1; AL+hErHJSXZFPvo2CkdFZWTWAg6/aNuZPjILE0K+82D7ZYHS9/0hiT5LWKnxSPXWH8PN1t+fbQPSKF9jMCMVxdcKYFA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFmlSrkL/LI6nckWuLI5I8b6P41rrjBvjVeDjskGRBw++/UsvYX
+	FkpP9iYIc5K1jbUMM7nRU+Hf123CfmIHRvHTmI1SsDGGPTYloNjWYatH
+X-Gm-Gg: AZFdTZcwaXBj6RTKpvGwY5Qaxyj+qUFVY78fbNUfuDfsrh4VzQ4WNLWVPrPjW1GTfbz
+	rqxnnOtmOK41pM6R1tYa2OCwpv5eG89OYpbL0AGgbTFIRI5TkrVqZ/3Rm/2tTeUAU1qmr/6vxYY
+	DTLRrGxBeC+U2FKmqA7twLIuOSzqLcrj5K5Dtp1G8iTAvpWO0iHzcpk/pundeattha3/m0gdTxX
+	uZALvIpaheuR1wF0FJqgFfR8bh/yvZRroXIojVmqYs4UVsTrhauALswz+OoF+b6pZHju9tGHO2+
+	VBZN+VrARvHSIzawD//INN8RcvEqaUxbDbfsTKR2hez8LwkzwpAKUYXbufv7ekFFHgBDED+w+3G
+	ULOCXId4LJ67hjO0O0rKuZtUBZFD7w/8UiLdwEVeoOWjxhkKu/s3tlupPgQ50Ww73UmOvRKJ7/v
+	dIKpqYoUHulvrWVGbDOkQYtsNNFVt3nRWTYv74THmO4+9iF+idwGXZn2vMq15TXnm8z0OPiLgpZ
+	NML5zb4/ecUQRgEGlHsSsl4FH0IwBtVXNGz99d2ZTvhf3Uc5pdoNMMClbBG5n859SWZCndeqACV
+	vwPdYQSta4RROWjWihKrpn+U67i47FN/+RM0VTNU9hGlUkeG9khhw3di294U7vU5/ER11UJvDEo
+	OjiDB+eEVtNc9TKunMs4OmhFBliTQJ2GreOS1hOcOiOgT1/PHRTDIZ9OxX/YVJw==
+X-Received: by 2002:a17:90b:17cd:b0:3b3:c998:6d6d with SMTP id 98e67ed59e1d1-3b5e0628800mr6653961a91.47.1796538616942;
+        Sat, 05 Dec 2026 22:30:16 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d2cec5sm16875360a91.4.2026.12.05.22.29.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 22:30:16 -0800 (PST)
 X-Mailing-List: linux-debuggers@vger.kernel.org
 List-Id: <linux-debuggers.vger.kernel.org>
 List-Post: <mailto:linux-debuggers@vger.kernel.org>
@@ -51,69 +89,45 @@ List-Unsubscribe: <mailto:linux-debuggers+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-debuggers+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: max@linux.ibm.com
-Cc: acme@kernel.org, alan.maguire@oracle.com, dwarves@vger.kernel.org,
- iii@linux.ibm.com, linux-debuggers@vger.kernel.org
-References: <20261122210636.2896891-5-max@linux.ibm.com>
-Subject: Re: [PATCH dwarves v1 1/2] dwarf_loader: Support in-memory return
- values for s390
-Content-Language: en-GB
-From: Alan Maguire <almagui@kernel.org>
-In-Reply-To: <20261122210636.2896891-5-max@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2] tools/mm: add a drgn script to show HugeTLB
+ reservations
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sun, 06 Dec 2026 17:26:07 +1100
+Message-Id: <179653836707.1483123.8470666280016473618.b4-reply@b4>
+To: sashiko-reviews@lists.linux.dev
+Cc: Ackerley Tng <ackerleytng@google.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, Zhao Li <enderaoelyther@gmail.com>, 
+ Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Karl Mehltretter <kmehltretter@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, linux-debuggers@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Michal Hocko <mhocko@suse.com>, Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@suse.de>, Omar Sandoval <osandov@osandov.com>, 
+ Mike Rapoport <rppt@kernel.org>, sashiko-bot@kernel.org, 
+ Usama Arif <usama.arif@linux.dev>, Vlastimil Babka <vbabka@kernel.org>, 
+ ye.liu@linux.dev, Jinmeng Zhou <zhoujinmeng@bytedance.com>
+In-Reply-To: <sashiko-outbox-252190@kernel.org>
+References: <20261205-hugetlb-resv-drgn-v2-1-a003280b7e1a@gmail.com>
+ <sashiko-outbox-252190@kernel.org>
+X-Mailer: b4 0.16.0
 
-> The s390 ABI returns any aggregate and scalars larger than 8 bytes, such
-> as __int128, in a return value buffer allocated by the caller.
-> This buffer's address is treated like a "hidden argument" and passed
-> by the caller in %r2. The function's first parameter is passed in %r3.
-> 
-> Without this change pahole skips such functions and with "--verbose"
-> prints a message like this:
-> 
-> <function> : skipping BTF encoding of function due to unexpected register usage for parameter
-> 
-> Set the first parameter register index (reg_idx) to the proper value.
-> Move function's return type resolution before parameters
-> are analyzed, because the analysis depends on the return type.
-> 
-> Although param_loc_supported is not set for s390, calculate
-> the reg_idx in function__match_clang_parameter_locations in case
-> the flag is enabled in the future.
-> 
-> The change affects only s390.
-> 
-> Signed-off-by: Maxim Khmelevskii <max@linux.ibm.com>
-> Reviewed-by: Ilya Leoshkevich <iii@linux.ibm.com> 
+Hi Sashiko,
 
-Thanks for these changes! AI review flagged an issue that
-vector and complex types weren't handled and suggested this
-as a fix:
+On Sun, 06 Dec 2026 05:44:34 +0000 sashiko-bot@kernel.org wrote:
 
+> Does this container_of() drop all inode names on kernels older than commit
+> 2420067cecac ("struct dentry: make ->d_u anonymous")?
 
---- a/dwarf_loader.c
-+++ b/dwarf_loader.c
-@@ -4131,9 +4131,18 @@ static bool tag__is_aggregate(const struct tag *type)
+Yes, I'll use d_u.d_alias on older kernels in v3.
 
- static bool s390x__ret_in_memory(const struct tag *type, const struct cu *cu)
- {
-+       /* Vector ABI: vectors of up to 16 bytes are returned in %v24. */
-+       if (tag__is_vector(type))
-+               return tag__size(type, cu) > 16;
-+
-        if (tag__is_aggregate(type))
-                return true;
+> Can private_mappings() walk inode->i_data.i_mmap on the already-collected
+> hugetlbfs inodes instead of scanning every VMA of every task?
 
-+       /* Complex types are always returned in memory. */
-+       if (tag__is_base_type(type, cu) &&
-+           tag__base_type(type)->float_type == BT_FP_CMPLX)
-+               return true;
-+
-        return tag__size(type, cu) > 8;
- }
+Makes sense. It's a bigger change, but I think it's worth doing, so
+I'll take some time to rework it.
 
-Given that the changes you have fix all other cases, I'd be happy
-to deal with that as a followup (if it's even needed, these aren't
-types we're going to run into in the kernel much), but just wanted to 
-check in case you did want to roll it in for completeness.
+Thanks,
+Aveline Noir

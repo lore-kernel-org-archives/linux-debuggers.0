@@ -1,45 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796694568;
-	b=j71EQO0eryGkRZNG/LtsIbiTZiA4/mXZ4xiaJpQDRoy/wVDtRtvD8HDLqsTXW/SNNokn
-	 /UyzJfDHa8GDAJZ2I0BAcYMxwU5Ha2exiH1NgNuGhHxTp8aywOTZmVjUBWCdnmZj5Jpdb
-	 pN2aNhUmK568UQNnyvYBJvuy0zeKReS2+w5P5U2oYo+SetM6Ck0TLzI0phiWBxtO884/d
-	 KWRXQ9A4BoBquDrx0nLNRPBsaQNFkXQZJ7K6oFC0raOv/9Y6jM4QDMnNTye9i7+S6MZKc
-	 n0JNOF/87/AAkEctHsarebk7XPouwB9IFGYVsk5TQ7bZuy8/qFOEJO2HZbb+VaaaAZw==
+	t=1796703471;
+	b=3ihusYllK8w+dNEO+ywybSdCuoK2Rakb/Vj3Tw/4WVLslqNw8l5GtHgI9VgIBCMRwBpi
+	 lo2+/lVJuNC7YP2P4VDTyiRM3wYO3cbKpPB+YsIvHk16v0vWoC9DRMDzmGXTolzBwpavq
+	 DsLJ0YF390F0MCUsu47TTRsIF6eaxwJdqiSCkk5bgqk+cw33UwZt0kO1JDIcyCI4iU0be
+	 aTNlE7dzD4EBniPI/JUBtrZhIrC0D7/S3QEGEC9+pP2F1gOzV+Z1zWsa0zIMz3rHL5si3
+	 H/cbuGRWKAXTIIg7QxLUZ3rEC/x/qF/m9djmmci5c1ecB6g/BUXta5JSrJW+HvLhfxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796694568;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
-	b=iSg29OMoZx2pb+puZyy9mey2suipD69/0Xuv8PQ4K3Xg3rZQI4u+jR+TqU4W2d10kf+x
-	 qkwdOCvIcubWP1c2B88SVMrdA8Suoz2kRI7wgZVHP4HCZVe0OiQ6KDs1w0vZfJto6nUKQ
-	 4YNxZ0933M2VfKVIT6L7MU8ZpQ+sY6tTnU0FHqycc+tdQ/qDBs1+tkBkn+lkpKRdEOjD8
-	 Lnjz/FMnOlePsfPL7hCco8Pg5V32dUC49nJhN1x7ZmOanNWbMy64v/6b0/ACUELUAU/GN
-	 OMFNJD0OQuktp/k9HoUshzzkir4I2RJ59YoXstF4CvY4ci9q0xcOGacTjDxJ1O8LXGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796703471;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+	b=El9m6sbmlLHtEhZ/v/ihosU3fJ3BZO52p8Q+5JwnNcMRCvgVxViB17T1i/YWruRX5Sqg
+	 8aIzDjL/hxOrSGt2QMgPUFrPa1Vzp78A6B0fkIFPEGt4UPjR8Ly3R3f4AX1KElVXCTw7v
+	 bjYrlaWcbaFCtxOnOaTfO3K5X5NnPBck82lh7j8zzBPP3vxGWVVfgzuOZTy3l+d8gfsxx
+	 GgnQf64oQrII/vJC/GGnVRAhC78m1ZMYgbyQWUirqP+2T06LPwhst6KY/Cw7swZy1bAqm
+	 1vI/8otNHBBLaFFuaHIlfucaLdop7rkZCxtAwIgh36U1l1YJ7baJECTQGfOKkaL+pIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r90Kchaa;
+	arc=none smtp.remote-ip=209.85.210.181
+Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AADA2606A31D;
-	Tue,  8 Dec 2026 01:49:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB45D606A335
+	for <linux-debuggers@vger.kernel.org>; Tue,  8 Dec 2026 04:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB45D606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fkSHxfFS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 339801F0092B;
-	Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796694568;
-	bh=WsXokDkeRrItwCUGNs3hiJ0PJ6qT78R3dP95B8xCtnQ=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=fkSHxfFSprt+0Gv+6Yy1qQFtT1bBZ3e1MYs96JBWAzSxIpS/qIZP7EFXVk0E7HOmL
-	 1rPw3DrQi6MggquIwmRrvD++IzKygCVSa4sPojbdXbBB35nZyK+V/ZNd3QIMUK+MZi
-	 4V+i0ATxwwp2KMEYsfhzgZAN4iNoaJ2NyB6mOOCt7forWdREU63YFH8BdpaoJbwPI/
-	 rhJhgYT2CeZcLdRZ9fkhOX8+0qXLpUWZ5uRmEiW+ytn37yP82dkG678M8GLmE8Y33P
-	 IFr4TQaG+sWniejHev06vM5QAJnIiX6Fn+5+Xc46DismMUrt+vHuTL/okCdlwkqc9J
-	 Ht51DMRsxXBlA==
-Content-Type: multipart/mixed; boundary="===============7534714861185836303=="
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r90Kchaa
+Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8a4c72951b8so2733404b3a.3
+        for <linux-debuggers@vger.kernel.org>; Mon, 07 Dec 2026 20:17:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796703470; x=1797308270; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+        b=r90Kchaa6ZoiH2DQnR6ePd0UfxQcvruKAHdB0ddctPWKHaVtLOy5PFb+oMlOBPTGEN
+         xoxIRlr5Aqq5eULMT33do8ch8Dl2gojjYn0O8ctBwamRjSnnlDZXWW8GBL26dQGMcyqA
+         wr/D6x6hjJVx5gGVpgYospyxInHW1vl6doVawdRokHGAHjR+cRK1uw+yBFLMZpw+UDrl
+         fQfQg1nnm1eNsHgJiHVE5IR6oK3F+zlsiyJl4xkJim8ekmk0r2GH35w438XB66tv0T5B
+         05YATOXCmQhh5nBEynN1JN3r1pQalkWaJn/rkz43QMMxGOxzK6qKcyTrS2q5gnIaoYsI
+         nG3g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796703470; x=1797308270;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VcylO7H+t4X3Ihs3I5paKTflitzr0P03Nj6ScyjgpDQ=;
+        b=JtJBbQ/vvwOa/AA7xNdNuFtgqfPhukpPcxkw79hYcB6KsAa7pvUqveL4Y0yce1UPJ2
+         U25p+y3ZhaNhW9e5mWeOYRppx2mlMGcsILH9xvCnOJ+B98gewEsp01nSCnVAfZRepAgN
+         2z3dudvYpdwbN/3i+VbbAI2xfH+2fl0AULIDgPGRVigTGrSKg19pZuVhFICCoqaC5wk+
+         UuuFk4TJKZ/7DUsYA8vVjxNC/6SmKsyyNCteq1O4ToInWpUw3KZWxkKWcupf+LSiQCnj
+         qfDWl+HBj2o7vv+Bnudt2TWsBEHQX46d+m4mkWR1WJU5APolBxanc4z2UVteRHtHFE3i
+         Oj+A==
+X-Forwarded-Encrypted: i=1; AL+hErGhZqkFlROu+JESEJPjg9R43IHRl938MRGhQoJ+NyZwM9nVAPoDAuwPpyfGy+6gC9S4Q8jb7wq7c9ALktcWO3M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9keFGVlLyE0+9RaP5sYo7OgjReP+hE8bJt4FnWwHT4cERKks0B
+	TOa9vBrcuGcPV77lGI3Ox6z6qLh1te4EJugvcFVVxIh2TzcAhv27/gNM
+X-Gm-Gg: AZFdTZfqfBnogzind6G9iYqCTRbYxX0FZhFXiAj50tV5p3TC3cCXmHqk6sWDeWT2sfJ
+	F+0C/D5+LtvHNrzo2hYiv4881251vUwlKVUCYzbqYYRJ6DC1SUY68+0U/dSfp/dWELFk8wCehOs
+	LB+mOnJ/xx4s4bBbrwMF35X3D+vTyax7F+Y7vxihKh4FKH4vSrGwBIbsvO+DyFtyb2TzDCkZRex
+	pU3r6bi4z51/dKyqYpZvMI5zjFPhgdUEP4JtWbTvdQQJk1GzNibUSIN2jnSfrX7zoj0mINXHtX3
+	tJrdFgDx4GD6GB83UFQctW6iHH6Gp7cwzEc97aa12gui/vzegrA9PmMxQVhcncfgLhXUaXBzZ85
+	LSs1RXz1IsdSTFeLSr7+wKcUThM20XvWm7otUw22lZMsnAWHObhy21Ee2G4dAYvimn+Th1Hn1fh
+	mkmxkDJqPqTp8FP5T0SZiLJs8vpXSVsRTu8WZd3kOET24vRuXzuAyZzhz+01zyn4NnjwZkp61/H
+	Moz93PEZYPTbc8Y8fv2bzQ2qCUBdDkfHaQlGbIOn2ige3t03ZFUl7w6uIWQpaHcUQQ/rDlmBBnB
+	ZuhQT0K3izBNLjlGdgf2wVL/0h9fwtgZO+mRyX1epv4fzEVS6DuUxi2mFlW34oSS2EE8RquBGiH
+	KFrxbQ1ZHfsHpV4MM1o4Y6oI3ApyoWPJJWnM=
+X-Received: by 2002:a05:6a00:2d87:b0:8e2:80ca:5330 with SMTP id d2e1a72fcca58-8e280ca5516mr3811675b3a.5.1796703469809;
+        Mon, 07 Dec 2026 20:17:49 -0800 (PST)
+Received: from localhost ([153.61.198.244])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e1c8744120sm2672773b3a.28.2026.12.07.20.17.48
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 07 Dec 2026 20:17:49 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 08 Dec 2026 04:17:48 +0000
+Message-Id: <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+Cc: "Aaron Tomlin" <atomlin@atomlin.com>, "Andrew Morton"
+ <akpm@linux-foundation.org>, "Andrii Nakryiko" <andrii@kernel.org>, "Arnd
+ Bergmann" <arnd@arndb.de>, "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Daniel Gomez" <da.gomez@kernel.org>, "Eduard Zingerman"
+ <eddyz87@gmail.com>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
+ "Jonathan Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai
+ Lau" <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>,
+ "Nicolas Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>,
+ "Randy Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen"
+ <samitolvanen@google.com>, "Shuah Khan" <shuah@kernel.org>, "Shuah Khan"
+ <skhan@linuxfoundation.org>, "Song Liu" <song@kernel.org>, "Yonghong Song"
+ <yonghong.song@linux.dev>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, <bpf@vger.kernel.org>,
+ <linux-arch@vger.kernel.org>, <linux-debuggers@vger.kernel.org>,
+ <linux-doc@vger.kernel.org>, <linux-kbuild@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
+ <linux-modules@vger.kernel.org>
+In-Reply-To: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-debuggers@vger.kernel.org
 List-Id: <linux-debuggers.vger.kernel.org>
 List-Post: <mailto:linux-debuggers@vger.kernel.org>
@@ -49,111 +117,110 @@ List-Unsubscribe: <mailto:linux-debuggers+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-debuggers+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <9b1c4bca38daf1234599e12225a5575502aaa57bbc83e3348e038918d3ccbbb9@mail.kernel.org>
-In-Reply-To: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
-References: <20261208010400.2462647-2-stephen.s.brennan@oracle.com>
-Subject: Re: [PATCH bpf-next 1/6] libbpf: Deduplicate VARs, respecting DECL_TAG
-From: bot+bpf-ci@kernel.org
-To: stephen.s.brennan@oracle.com,bpf@vger.kernel.org,linux-arch@vger.kernel.org,linux-debuggers@vger.kernel.org,linux-doc@vger.kernel.org,linux-kbuild@vger.kernel.org,linux-kernel@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-modules@vger.kernel.org
-Cc: atomlin@atomlin.com,ast@kernel.org,akpm@linux-foundation.org,andrii@kernel.org,arnd@arndb.de,daniel@iogearbox.net,da.gomez@kernel.org,eddyz87@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,jolsa@kernel.org,corbet@lwn.net,memxor@gmail.com,mcgrof@kernel.org,martin.lau@linux.dev,nathan@kernel.org,nsc@kernel.org,petr.pavlu@suse.com,rdunlap@infradead.org,samitolvanen@google.com,shuah@kernel.org,skhan@linuxfoundation.org,song@kernel.org,stephen.s.brennan@oracle.com,yonghong.song@linux.dev,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue,  8 Dec 2026 01:49:25 +0000 (UTC)
 
---===============7534714861185836303==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On Mon, Dec 07, 2026 at 05:03 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+> Since this extra BTF data is not expected to be frequently used, we need
+> a way to have it enabled without costing much system memory. We use the
+> same tristate approach as was introduced for BTF inline call site info:
+> a new "vmlinux.global" sysfs file is created. The data itself can be
+> built-in, or built as a module which is loaded on demand.
 
-> libbpf: Deduplicate VARs, respecting DECL_TAG
+Let's put the VARs into .BTF.inline instead.
+vmlinux.inline is loaded on demand already.
+Then no need for the 2nd tristate, ko, ELF section and sysfs file.
+The kernel code doesn't change, and the next kind of debug info can go
+there too.
 
-TL;DR: btf_dedup_vars() may merge a split-BTF VAR into a base VAR, which
-btf__distill_base() rejects with -EINVAL, so resolve_btfids could fail
-out-of-tree module builds.
+Also drop DATASECs. kallsyms has the addresses.
+Without the offsets there is nothing to dedup, nothing overlaps, and
+kallsyms can stay where it is.
 
-> diff --git a/tools/lib/bpf/btf.c b/tools/lib/bpf/btf.c
-> --- a/tools/lib/bpf/btf.c
-> +++ b/tools/lib/bpf/btf.c
+The cost: a debugger that needs only the VARs loads 11.6 MiB more.
+The name .inline doesn't fit then. It's new in 7.4, so it can still be
+renamed. The diff doesn't do that.
 
-[ ... ]
+It replaces the whole series:
 
-> +static int btf_dedup_vars(struct btf_dedup *d)
-> +{
+diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
+index 1d35a99..caad9e7 100644
+--- a/lib/Kconfig.debug
++++ b/lib/Kconfig.debug
+@@ -430,7 +430,7 @@ config DEBUG_INFO_BTF_MODULES
+ 	  Generate compact split BTF type information for kernel modules.
+ 
+ config DEBUG_INFO_BTF_INLINE
+-	tristate "Provide information about inline sites in BTF"
++	tristate "Provide information about inline sites and variables in BTF"
+ 	default n
+ 	depends on DEBUG_INFO_BTF && PAHOLE_HAS_INLINE && SYSFS
+ 	select DEBUG_INFO_BTF_MODULES if MODULES
+@@ -439,7 +439,7 @@ config DEBUG_INFO_BTF_INLINE
+ 	  These sections contain split BTF relative to the kernel or module BTF
+ 	  and are made available in /sys/kernel/btf with a ".inline" suffix.
+ 	  The information describes inline locations and how to retrieve their
+-	  associated parameters.
++	  associated parameters. It also has the types of global variables.
+ 
+ config MODULE_ALLOW_BTF_MISMATCH
+ 	bool "Allow loading modules with non-matching BTF type info"
+diff --git a/scripts/Makefile.btf b/scripts/Makefile.btf
+index 8cd8c88..7c2513a 100644
+--- a/scripts/Makefile.btf
++++ b/scripts/Makefile.btf
+@@ -24,7 +24,7 @@ pahole-flags-y						+= --lang_exclude=rust
+ 
+ btf-inline := $(CONFIG_DEBUG_INFO_BTF_INLINE)
+ ifneq ($(btf-inline),)
+-btf-inline-feat := inline
++btf-inline-feat := inline,global_var
+ pahole-flags-$(call test-ge, $(pahole-ver), 132) += --btf_features=$(btf-inline-feat)
+ endif
+ 
+diff --git a/tools/bpf/resolve_btfids/btf_colors.c b/tools/bpf/resolve_btfids/btf_colors.c
+index 5d307d7..5f61d27 100644
+--- a/tools/bpf/resolve_btfids/btf_colors.c
++++ b/tools/bpf/resolve_btfids/btf_colors.c
+@@ -126,6 +126,9 @@ int btf_split_by_color(struct btf *src, const __u8 *colors,
+ 	for (i = start_id; i < type_cnt; i++) {
+ 		if (colors[i] != BTF_COLOR_LOC)
+ 			continue;
++		/* VARs are enough, kallsyms has the addresses */
++		if (btf_is_datasec(btf__type_by_id(src, i)))
++			continue;
+ 		err = btf__add_type(inline_btf, src, btf__type_by_id(src, i));
+ 		if (err < 0)
+ 			goto out;
+diff --git a/tools/bpf/resolve_btfids/main.c b/tools/bpf/resolve_btfids/main.c
+index 919b301..1ea5671 100644
+--- a/tools/bpf/resolve_btfids/main.c
++++ b/tools/bpf/resolve_btfids/main.c
+@@ -1787,7 +1787,12 @@ static bool keep_in_base_btf(struct object *obj, const struct btf_type *t)
+ 	case BTF_KIND_LOC_PARAM:
+ 	case BTF_KIND_LOC_PROTO:
+ 	case BTF_KIND_LOCSEC:
++	case BTF_KIND_VAR:
+ 		return false;
++	case BTF_KIND_DATASEC:
++		/* The verifier needs percpu variables only */
++		name = btf__name_by_offset(obj->btf, t->name_off);
++		return !strcmp(name, ".data..percpu");
+ 	default:
+ 		/*
+ 		 * Ordinary types stay in base btf even if only inline records use them.
+@@ -1809,11 +1814,12 @@ static int color_btf(struct object *obj, __u8 *colors)
+ 	worklist = malloc((type_cnt - start_id ?: 1) * sizeof(*worklist));
+ 	if (!worklist)
+ 		return -ENOMEM;
+-	/* First, mark all types reachable from LOC BTF entries. */
++	/* First, mark all types reachable from LOC BTF entries and variables. */
+ 	for (i = start_id; i < type_cnt; i++) {
+ 		const struct btf_type *t = btf__type_by_id(btf, i);
+ 
+-		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t))
++		if (!btf_is_locsec(t) && !btf_is_loc_proto(t) && !btf_is_loc_param(t) &&
++		    !btf_is_var(t) && !btf_is_datasec(t))
+ 			continue;
+ 		btf_mark_reachable(btf, i, BTF_COLOR_LOC, colors, worklist);
+ 	}
 
-[ ... ]
-
-> +		d->map[id] = id;
-> +		if (id >= d->btf->start_id) {
-> +			for_each_dedup_cand(d, entry, h) {
-> +				cand_id = entry->value;
-> +				cand = btf_type_by_id(d->btf, cand_id);
-> +				if (!btf_is_var(cand) || !btf_equal_common(t, cand) ||
-> +				    btf_var(t)->linkage != btf_var(cand)->linkage ||
-> +				    count != starts[cand_id + 1] - starts[cand_id])
-> +					continue;
-> +				for (i = 0; i < count; i++) {
-> +					struct btf_var_tag *a = &tags[starts[id] + i];
-> +					struct btf_var_tag *b = &tags[starts[cand_id] + i];
-> +
-> +					if (a->name != b->name || a->kflag != b->kflag)
-> +						break;
-> +				}
-> +				if (i == count) {
-> +					d->map[id] = cand_id;
-> +					break;
-> +				}
-> +			}
-> +		}
-
-Can a split VAR now be merged into a base VAR here, since cand_id is not
-restricted to cand_id >= start_id?
-
-Before this patch VARs were self-canonical, so a split DATASEC only ever
-referenced split VARs.  After remap, a split DATASEC entry can point at a
-base VAR id.
-
-btf__distill_base() does not handle that.  btf_add_distilled_type_ids()
-rejects any reference from a split type to a base type whose kind is not
-on its list, and BTF_KIND_VAR is not on it:
-
-		default:
-			pr_warn("unexpected reference to base type[%u] of kind [%u] when creating distilled base BTF.\n",
-				*id, btf_kind(base_t));
-			return -EINVAL;
-
-btf_add_distilled_types() has no VAR case either.
-
-This sequence exists in-tree.  scripts/Makefile.btf adds --distill_base
-to RESOLVE_BTFIDS_FLAGS for KBUILD_EXTMOD builds, and scripts/gen-btf.sh
-runs pahole with --btf_base vmlinux (with the 'var' feature, so per-CPU
-variables are encoded) and then resolve_btfids.  In resolve_btfids,
-finalize_btf() calls btf__dedup(obj->btf, NULL) followed by
-btf__distill_base().
-
-For example, an out-of-tree module with a static DEFINE_PER_CPU(int, x)
-whose name, type and linkage match a vmlinux per-CPU variable would have
-its VAR merged into the vmlinux VAR.  The module's .data..percpu DATASEC
-then references a base VAR, distillation fails with -EINVAL, and
-resolve_btfids aborts with "FAILED to distill base BTF", failing the
-module build.  Any other caller of btf__dedup() followed by
-btf__distill_base() on split BTF would hit the same thing.
-
-The commit message does not mention that split VARs can be merged into
-base VARs.  Later commits in the series make this more likely:
-5b88780736e3 ("kbuild, btf: Add global variable BTF as a tristate")
-enables pahole global_var, so common names such as 'static int debug' get
-BTF, and 8d41401d58da ("resolve_btfids: Split global variables into a
-separate BTF file") allows DATASEC entries pointing at base VARs
-(vsi[j].type >= start_id).  No commit in the range updates
-btf_add_distilled_type_ids() or btf_add_distilled_types(), and
-finalize_btf() still runs btf__distill_base() before the split.
-
-Should split VARs only be matched against candidates with
-cand_id >= start_id, or should the distill code be taught to carry
-referenced base VARs into the new split BTF?
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47961478421
---===============7534714861185836303==--
+pw-bot: cr

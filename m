@@ -1,85 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878450;
-	b=3I9tlPnpJEETcZcFnKDkQ9MndbSiU2Oeepxu5Ez7fPl3/jwiQablid5CvjIA9HHxgK1e
-	 +yKPSzEjYANdI5kNfRCiFM6oNnWYFVKiWBkyDGBY3ym4PqIfAFaK8hsAtc/B1GGZc0SD5
-	 CxxM0GUvrKiKs9hiIidhaP1A4oY7D4AnTFJIzS4kNWEajVg+x5bsQJKZsqDxvlcXsOusz
-	 itLHtQosEcHFZlvGOnCdOPyuniNWogVHH+eEt52NO4tp8AwdUwK0zjivPqZyPMPGYEUPE
-	 HpIFIDiIitPgKSlAHGT7O8L9dqPU+DM2wbp/vgQc1ey1DvpDCmIoN7+6mIxQX1dVCnw==
+	t=1796897916;
+	b=UP6ZSUE6i3vQAuMX9MbQdwS8rhQPWyfAkD5LawPIa4z8eEXeIa8hYAjv5OZAP8f4t7sM
+	 uaXzStRKR5f1YtmrmXyxiaYU+6HHSmBCP8M6OAnhS0v1jyJ+uQwVUP7CjObtUG66jpD5L
+	 j7EgXOwp/97mLkhTgQNRP3100bofkXT5Jd7ALYqz9IFHi5mwJDroIsI9vQGOz4womXHUK
+	 qKg+HBqeM5dYKnygdX5sZZjrYV5da7wb0kh0t4myHen+txs0JR0APtVtYNgJC/4yBaaG+
+	 rJ123+YeDGWEwgukoYQZjvANR0nYHFAQrYwU4fWZZ21pCUc8s9KgWp/pmRZ2N+q8TOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878450;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=GIF1lXGxfSHhQ9HYTb2cTeBop/Z9BenXKiWMHX6OaWY=;
-	b=4R1jih50jyv1PS0qpIKkr29+iAlMofjPkrR6dagsDuqqxpJXZwMiZkerUYz6D/qeVSKs
-	 FaV033PuIfAm/4AJl8+RNjIgtjkQYwln55TJHtrMdI/Up1jirLgNvKzAj9x/7LrcsvDuv
-	 J9eVelFWGClAS8ua2snAF9Z2eQ6h2fbE3xYuSyvltq73HN9gInMM/Zqc46f9Qo3+ez7Gz
-	 PC2IKrUGVeDqJXen7yIKXnwsVni7UyMm0RQjF/pHLNCNEW/JgWs3FR1hm1b6p6qN7+4j/
-	 17OgyxPsyh+3u9sP2c3QSiGNtsLfp3emHcNJjz2/BTEBEVw8j/CNXq3kKD84Tl9INlg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897916;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	b=35LA0LeGtMf6ZXi/MiZYzrQW/0UAA1n7QXP1edv/+IRPXMr4Czu+qHvO9h7iRlOA17Qo
+	 Y+gt5QIv5/uM/U+5a/FAcdOrQqVnOK2YFZ9BNDpETIqjFJkgnPGTozJ5UqxhKCTqd/7hy
+	 5F7OlyNXQGuYfSeABg2eHT+lK2g7BpJYrEjym2X8ETdcH49G5w2wPttIUPTYb9t8bmRFc
+	 3aWJL52qnCjcLtuPJQVJ/ycC8P3yTVrqt5MqeBF5f/az2RDP5dCNQMHy7xoUrg9JSRoDy
+	 W8pg5HmwdRlEDPHEXEz3ZurinJyRYRsfdEYIimQDXohPmYWSlv8CP7k78qIrnL/3UQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZ0KtUjc;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBE12606A32E
-	for <linux-debuggers@vger.kernel.org>; Thu, 10 Dec 2026 04:54:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBE12606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA0DB606A33E;
+	Thu, 10 Dec 2026 10:18:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zZ0KtUjc
-Received: by mail-pj2-f3.google.com with SMTP id d9443c01a7336-2f0f18feff0so6155025ad.1
-        for <linux-debuggers@vger.kernel.org>; Wed, 09 Dec 2026 20:54:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796878449; x=1797483249; darn=vger.kernel.org;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GIF1lXGxfSHhQ9HYTb2cTeBop/Z9BenXKiWMHX6OaWY=;
-        b=zZ0KtUjch9UqcPLRRCaoasOeo/XrIxN7XMshXP6+xQbM+e4ATrnvplouXXtDDtCeji
-         9fqSjhDckg0qvCljQOwLtmw0OrCjJmgP8SRwz/N9ga29vEVX2JtxeADyMIIW7XKo5An6
-         s7Gmk6C7SaRLi7A7qw1y/aFw7mVMJ7HYotjF/FR4g8oFZcN3jPWMyR6dQdgEqLxEMq3h
-         FFkLocN1vu2Kc6XaxPO43Pg/Wd/y4nsk+ExsyGvA5/V0jLKXzv72X97oxzI0CkjCbcHC
-         meALlPF7LZ+yV4Fz1HT4wCOiDGN43fQvNZ9cJ08IogauyRq2JUnflu/LICwQ3/CLamtH
-         C2Ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796878449; x=1797483249;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GIF1lXGxfSHhQ9HYTb2cTeBop/Z9BenXKiWMHX6OaWY=;
-        b=xM1re10EyyJYquj3+yiGmYyLm7XEynk4e5deMStB4Lc1Ez6e71KjacloTeYH0I1DP3
-         upt/UYwl8ROe7qssymexzrRNVMDvu4427VmKwnY835LDGIAoq4gOtx2O/LPwyapMJTB2
-         EaGw8rAPHedBz/iJIoXKbXc/eAnb661ztjLJ4SXlECj0+e+kxafF19Se/z1UqxpmlXV1
-         A37sUlW3k4Z76kCby2CLvwVhXH7eowVhskYZ7FCZJ/gaHN0We+4sRj2y/r2+RwK39etJ
-         f2d2QtBXo8FRdSb/XhGNLTfj45SoqTQuR2+uFLTPUYi8weKfwU3vqbgSEJ24agiOsusV
-         0wNw==
-X-Forwarded-Encrypted: i=1; AL+hErFS/bpyqzS9H9T33ByPjeaFkh1alMGnrKk4EN9b0lLrehzRZ5ahg/vpsHD0MTM8GyDk/U8B0lK5KvzQPst9hIs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGlPaNsbhJudj5Q7WH1HGevFQFlnTGcruhoQqJEl/miELjo15Lq
-	9+NMTJJtRg83NDb4PzjtQxpXVbesPvJ8FBiuFftCNFj44+xbOEfDnxJB
-X-Gm-Gg: AZFdTZc3y+l//vcPzjmGHAx0wmX97Ck5IhiwHEx0f1Z+8U/1WUUOOqmGajckRE8zs8o
-	uJtht6cYev/uDt778Q6G1W4vxGKDGed86cyikEv0QI+Rn5v0URuaQy/fUql2N4u2HqYWEC1UDaq
-	CcCzcb0WGuwjGCB7Fh0JotnJDbfRjIBXXiHJDdeNke6GpWmTGJf2boLQBec+MD2cwloPYFePetk
-	+NSl3u1mv7FfingnKE/qr9KILxvfgR4cvd5H1+CdoDMEWSbqVd0091iRO4/+lE/q0toTCf5PXzq
-	Z/oz3l0KaKZIwgAhEAfOKfUJdJW0BH5I4AdBnyKr4qBtva3f2zZnIWBDOcL15TtcM39Zn8C6Bpa
-	hoGaRE7hQTXfUqsMBEjpVUpF8rZHPZsBbhWRu4Eo4z5El8TLIk/ZGlGcp5+gJs2b5384LZYcxDi
-	hjmD6DpM+a/Fyctep5McFX68rdWsA+8n61Bo4lEmssAGmYtfb7jpQBeOId0iEu+5+YkVj2NtELO
-	wsI6CVWADcU1S0rxN2JE0TV+Wzmx2XU0G1rRXGXOFGSU6y39TyOt4fI01KTtQ7GLeq9W5otTDfK
-	hVhMWahm4KN1a083UjusBDlF5rXZswcfXHxqJcWoSRX0a1FOHlYmdfljLb9Y1inO99G6wLiK0ep
-	nL44DZWewTihVj8+lIopLSfcuISBpjVSuLKXE9rY53tPHwPnrgU8Er0Vz4FTWEt4=
-X-Received: by 2002:a17:90b:5886:b0:3b3:fe22:2739 with SMTP id 98e67ed59e1d1-3b86f52fd95mr4563855a91.54.1796878449039;
-        Wed, 09 Dec 2026 20:54:09 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89f99b243sm904074a91.4.2026.12.09.20.53.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 20:54:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WUDZUfcp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B97F1F0092B;
+	Thu, 10 Dec 2026 10:18:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796897916;
+	bh=EG4xXgWnhkDqdKVKLYTsLOGqXQv2u33/juzeeFU3qBk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=WUDZUfcpG3GkIyFD+51xR8ZHcenuhdRjOAGsm0eBhuA93+Se8ATJk5h6OlI98kbGd
+	 /V2YyzxA3Hp9Yf8WfDmcJ8AXDmFkkytu0GXdEor0Z8hsE4qkjLkkje09qUfijJj23m
+	 A/aOjPoOWmBhUjGu/G6Jx5AGP13//kA+1nfC6wWFAl3ERF56FdGFAtAC1dNB63nlJE
+	 PLC1/GjcGCxfO75SMtf0s+QeaKoNhE5ReyZ/pcfzpZgIJehpLK637gc67/RvxO7Jk0
+	 5RRs5IGayDPMbFBUvXt17ySFSXE4fIbkJc9dd/e5UyXZdWiBXORKXQMtVJlpxLvybe
+	 nI0YkPnXwvFkg==
+Message-ID: <991b57d2-6d62-4bdf-b718-50bd049b0e37@kernel.org>
+Date: Thu, 10 Dec 2026 10:18:26 +0000
 X-Mailing-List: linux-debuggers@vger.kernel.org
 List-Id: <linux-debuggers.vger.kernel.org>
 List-Post: <mailto:linux-debuggers@vger.kernel.org>
@@ -89,58 +51,83 @@ List-Unsubscribe: <mailto:linux-debuggers+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-debuggers+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux & module
+ BTF
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>,
+ Andrii Nakryiko <andrii.nakryiko@gmail.com>
+Cc: Stephen Brennan <stephen.s.brennan@oracle.com>, bpf@vger.kernel.org,
+ linux-arch@vger.kernel.org, linux-debuggers@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kbuild@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-modules@vger.kernel.org, Aaron Tomlin <atomlin@atomlin.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Andrii Nakryiko <andrii@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Daniel Borkmann <daniel@iogearbox.net>, Daniel Gomez <da.gomez@kernel.org>,
+ Eduard Zingerman <eddyz87@gmail.com>, Emil Tsalapatis
+ <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>,
+ Jiri Olsa <jolsa@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Luis Chamberlain <mcgrof@kernel.org>, Martin KaFai Lau
+ <martin.lau@linux.dev>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Petr Pavlu <petr.pavlu@suse.com>,
+ Randy Dunlap <rdunlap@infradead.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Shuah Khan <shuah@kernel.org>,
+ Shuah Khan <skhan@linuxfoundation.org>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com>
+ <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com>
+ <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com>
+ <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Language: en-GB
+From: Alan Maguire <almagui@kernel.org>
+In-Reply-To: <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3] tools/mm: add a drgn script to show HugeTLB
- reservations
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Thu, 10 Dec 2026 15:50:30 +1100
-Message-Id: <179687823067.2.17019287329055344427.b4-reply@b4>
-To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
-Cc: Ackerley Tng <ackerleytng@google.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>, Zhao Li <enderaoelyther@gmail.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, 
- Karl Mehltretter <kmehltretter@gmail.com>, 
- "Liam R. Howlett" <liam@infradead.org>, linux-debuggers@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Michal Hocko <mhocko@suse.com>, Muchun Song <muchun.song@linux.dev>, 
- Oscar Salvador <osalvador@suse.de>, Omar Sandoval <osandov@osandov.com>, 
- Mike Rapoport <rppt@kernel.org>, sashiko-bot@kernel.org, 
- sashiko-reviews@lists.linux.dev, Usama Arif <usama.arif@linux.dev>, 
- ye.liu@linux.dev, Jinmeng Zhou <zhoujinmeng@bytedance.com>
-In-Reply-To: <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
-References: <20261210-hugetlb-resv-drgn-v3-1-01d0c5d08766@gmail.com>
- <0b6577eb-f9cd-4494-8168-07252ad24c21@kernel.org>
-X-Mailer: b4 0.16.0
 
-Hi Vlastimil,
+On 12/10/26 2:23 AM, Alexei Starovoitov wrote:
+> On Wed, Dec 09, 2026 at 03:14 PM Andrii Nakryiko <andrii.nakryiko@gmail.com> wrote:
+>>> Let's put the VARs into .BTF.inline instead.
+>>
+>> two different data sets for two different use cases, is it really a
+>> good idea to lump them together? I'm trying to understand what's the
+>> really disadvantage to separate vmlinux.global set of BTFs, and I
+>> don't see much. why not?
+> 
+> In my mind BTF for inline and for globals is for user space debuggers
+> or in case of inline for libbpf re: Jiri's series.
+> 
+> The kernel doesn't use them.
+> So I don't buy size concern of combining two together.
+> 2Mbyte or 13Mbyte mmaped is the same thing for user space.
+> 
+> Also if we start forking such inline vs global now it won't scale.
+> resolve_btfid, sysfs, build system even packaing would need
+> to be aware of such things.
+> Then CI test matrix and kconfig multipliers
+> I'd rather rename vmlinux.inline to .extra of whatever name
+> and keep adding all future things to it.
+> 
 
-On Wed, 09 Dec 2026 20:10:28 +0100 Vlastimil Babka (SUSE) wrote:
+That works for me; probably best to do it soon before tooling
+starts to make use of it with current name. We'd need to do it
+for bpf tree not bpf-next to ensure hits 7.4 too I think?> 
+>>> Also drop DATASECs. kallsyms has the addresses.
+>>> Without the offsets there is nothing to dedup, nothing overlaps, and
+>>> kallsyms can stay where it is.
+>>
+>> for static globals name is not unique, so having offset/address would
+>> allow to disambiguate them, no?
+> 
+> idead of encoding file/CU in BTF makes sense to me.
+> 
+> I mainly didn't like datasec because of dedup special cases.
+> If you feel dedup concerns are overblown, then sure.
+> 
+> but vmlinux.global, vmlinux.macros (I'd love if we could store
+> #defines into BTF somehow), and all other future BTF extensions
+> for debugging and for userspace should go into one.
 
-> The "below its minimum" part was a kernel bug, not a normal state, right?
-
-Right.
-
-> Will it be still useful in practice now that the bug has been fixed?
-
-I think so. Even when the count is right, it might be still handy to be
-able to tell which file or private mapping is holding the reservation.
-
-> Which I'd say makes it a better fit for drng contrib directory, as we
-> discussed on v1?
-
-That's the part I'm still unsure about... If only a handful of HugeTLB
-developers would use it, IMHO maybe it won't be a good fit for drgn too.
-
-> Yeah I don't think we add maintainers for single tool/ entries, sorry.
-
-Ah, I added that entry because I'd seen one for another tool. Some
-guidance on where these scripts belong and who maintains them would
-help here I think.
-
-Anyway I'll hold off on further changes from now on and I'll wait for 
-your opinions to decide whether to drop the script...
-
-Thanks,
-Aveline Noir
+macros would be great; especially great would be if we could
+convert numeric strings into numeric enum values and get CO-RE 
+support (as we have done manually in many cases).
